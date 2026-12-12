@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Halal Market Brief Dashboard · 2026-12-11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d8dee4;
+      --accent: #1a73e8;
+      --pos: #137333;
+      --pos-bg: #e6f4ea;
+      --neg: #c5221f;
+      --neg-bg: #fce8e6;
+      --amber: #b06000;
+      --amber-bg: #fef7e0;
+      --blue-bg: #e8f0fe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --surface-alt: #1c2128;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+        --pos: #3fb950;
+        --pos-bg: rgba(63, 185, 80, 0.16);
+        --neg: #f85149;
+        --neg-bg: rgba(248, 81, 73, 0.16);
+        --amber: #d29922;
+        --amber-bg: rgba(210, 153, 34, 0.16);
+        --blue-bg: rgba(88, 166, 255, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Google Sans Rounded", "Google Sans", "Nunito", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    header.hero {
+      background: linear-gradient(135deg, #1a2332, #0f172a);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    .hero-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; font-weight: 700; }
+    .hero h1 { margin: 6px 0 8px; font-size: clamp(1.35rem, 2.5vw, 1.85rem); line-height: 1.25; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: #cbd5e1; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .stat-card { margin-bottom: 0; }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-label span { font-weight: 400; }
+    .stat-main { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 4px; }
+    .stat-price { font-size: 1.4rem; font-weight: 800; }
+    .stat-sub { font-size: 12px; color: var(--muted); }
+    h2 { margin: 0 0 10px; font-size: 1.05rem; letter-spacing: 0.2px; }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+    .muted { color: var(--muted); }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge-green { background: var(--pos-bg); color: var(--pos); }
+    .badge-red { background: var(--neg-bg); color: var(--neg); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--accent); }
+    .badge-grey { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+    .pill { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .controls input, .controls select {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font: inherit;
+      font-size: 13px;
+    }
+    .chip-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; min-inline-size: 620px; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+    caption { text-align: left; padding: 10px 12px; font-weight: 700; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+    thead th {
+      position: sticky; top: 0; z-index: 1;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      padding: 9px 10px;
+      white-space: nowrap;
+    }
+    thead th:has(> button) { padding: 0; }
+    thead th button {
+      width: 100%;
+      min-height: 36px;
+      padding: 8px 10px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      text-align: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    thead th.num, thead th.num button { text-align: right; justify-content: flex-end; }
+    thead th button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    thead th[aria-sort="ascending"] button::after { content: "▲"; font-size: 9px; }
+    thead th[aria-sort="descending"] button::after { content: "▼"; font-size: 9px; }
+    tbody th, tbody td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody th { text-align: left; font-weight: 600; }
+    tbody td.num { text-align: right; white-space: nowrap; }
+    .sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+    .why-text { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .concept-box { background: var(--amber-bg); border: 1px solid var(--amber); border-radius: 10px; padding: 12px 16px; margin-top: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-kicker">Halal Market Brief &middot; 2026-12-11</div>
+      <h1>Tech and Growth Lead While Energy and Utilities Slide</h1>
+      <div class="hero-meta">
+        <span class="badge badge-blue">Mixed / Rotation</span>
+        <span>Updated from public market data &middot; Zero personal portfolio data</span>
+      </div>
+    </header>
+
+    <section class="grid-4" aria-label="Major US Indices">
+      <article class="card stat-card">
+          <div class="stat-label">S&amp;P 500 <span>(SPY)</span></div>
+          <div class="stat-main">
+            <span class="stat-price">$705.29</span>
+            <span class="badge badge-green">+0.25%</span>
+          </div>
+          <div class="stat-sub">5D <strong class="neg">-3.13%</strong> &middot; 1M <strong class="neg">-7.18%</strong> &middot; YTD <strong class="pos">+3.43%</strong></div>
+        </article><article class="card stat-card">
+          <div class="stat-label">Dow Jones <span>(DIA)</span></div>
+          <div class="stat-main">
+            <span class="stat-price">$490.21</span>
+            <span class="badge badge-red">-0.28%</span>
+          </div>
+          <div class="stat-sub">5D <strong class="neg">-3.42%</strong> &middot; 1M <strong class="neg">-6.53%</strong> &middot; YTD <strong class="pos">+2.01%</strong></div>
+        </article><article class="card stat-card">
+          <div class="stat-label">Nasdaq-100 <span>(QQQ)</span></div>
+          <div class="stat-main">
+            <span class="stat-price">$640.57</span>
+            <span class="badge badge-green">+1.26%</span>
+          </div>
+          <div class="stat-sub">5D <strong class="neg">-2.11%</strong> &middot; 1M <strong class="neg">-7.21%</strong> &middot; YTD <strong class="pos">+4.27%</strong></div>
+        </article><article class="card stat-card">
+          <div class="stat-label">Russell 2000 <span>(IWM)</span></div>
+          <div class="stat-main">
+            <span class="stat-price">$263.25</span>
+            <span class="badge badge-red">-0.33%</span>
+          </div>
+          <div class="stat-sub">5D <strong class="neg">-4.55%</strong> &middot; 1M <strong class="neg">-7.01%</strong> &middot; YTD <strong class="pos">+6.94%</strong></div>
+        </article>
+    </section>
+
+    <section class="card">
+      <h2>The Big Picture &amp; Policy Watch</h2>
+      <p style="margin-top:0;">US indices finished the Friday, 2026-12-11 session mixed, led by strength in the Nasdaq-100 (+1.26%) and S&amp;P 500 (+0.25%), while the Dow (-0.28%) and Russell 2000 (-0.33%) drifted lower. Global markets saw modest gains in India (+1.64%) and China (+1.63%), while European and UK indices lagged slightly.</p>
+      <ul style="margin: 8px 0 12px; padding-left: 20px;"><li>Crude oil prices experienced a sharp pullback, with USO dropping 5.47% during the session.</li><li>Long-term Treasury bond prices (TLT) ticked up 0.28%, indicating a slight decline in 20-year yields.</li><li>The US dollar index (UUP) softened by 0.33%, while physical gold (GLD) gained 0.78%.</li></ul>
+      <p style="margin:0;"><strong>Sector Rotation:</strong> Communication Services (+1.32%) and Technology (+1.21%) outperformed on the day, driving growth-heavy Shariah-compliant ETFs like SP Funds Halal Tech (SPTE) up 1.74%. Conversely, Energy (-4.81%) and Utilities (-2.50%) lagged significantly, pulled down by the drop in crude oil.</p>
+      <div class="concept-box">
+        <strong>Market Concept of the Day &middot; Sector Rotation</strong>
+        <p style="margin:4px 0 0; font-size: 13px;">Sector rotation occurs when investors shift capital between different industry groups based on economic conditions, as seen today with money flowing out of energy and utilities and into technology and communication services.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Daily Top Halal Movers (All Market Caps)</h2>
+      <div class="controls">
+        <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip-btn" data-filter="gainer" aria-pressed="false">Gainers</button>
+        <button type="button" class="chip-btn" data-filter="loser" aria-pressed="false">Losers</button>
+        <button type="button" class="chip-btn" data-filter="large" aria-pressed="false">Large Cap (&ge; $2B)</button>
+        <button type="button" class="chip-btn" data-filter="small" aria-pressed="false">Small / Micro (&lt; $2B)</button>
+        <input id="mover-search" type="search" placeholder="Search ticker or catalyst..." aria-label="Search Halal movers">
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="movers-cap" class="table-wrapper">
+        <table id="movers-table">
+          <caption id="movers-cap">Shariah-screened US movers &middot; click any column header to sort</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text"><button type="button" aria-description="Sortable" commandfor="movers-table" command="--sort">Stock</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="movers-table" command="--sort">Price</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="movers-table" command="--sort">1D %</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="movers-table" command="--sort">Mkt Cap</button></th>
+              <th scope="col" data-type="text"><button type="button" aria-description="Sortable" commandfor="movers-table" command="--sort">Why &amp; Durability</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-dir="gainer" data-cap="small" data-search="zsqr coeptis therapeutics holdings, inc. spkiked 79.6% following a shareholder letter highlighting a debt-free balance sheet and an ai campus expansion target.">
+              <th scope="row" data-value="ZSQR">
+                <strong>ZSQR</strong>
+                <span class="sub">Coeptis Therapeutics Holdings, Inc.</span>
+              </th>
+              <td class="num" data-value="3.0000">$3.00</td>
+              <td class="num pos" data-value="0.796407">+79.6%</td>
+              <td class="num" data-value="0.1597">$160M</td>
+              <td data-value="Speculative / Likely Temporary">
+                <span class="badge badge-red">Speculative / Likely Temporary</span>
+                <div class="why-text">SpKiked 79.6% following a shareholder letter highlighting a debt-free balance sheet and an AI campus expansion target. Micro-cap stock under $500M market cap rallying on management letters, buzzword pivots, and potential hype.</div>
+              </td>
+            </tr><tr data-dir="gainer" data-cap="small" data-search="plyx polaryx therapeutics, inc. common stock gained 28.7% after announcing the dosing of the first two patients in its phase 2 basket trial for plx-200.">
+              <th scope="row" data-value="PLYX">
+                <strong>PLYX</strong>
+                <span class="sub">Polaryx Therapeutics, Inc. Common Stock</span>
+              </th>
+              <td class="num" data-value="2.0600">$2.06</td>
+              <td class="num pos" data-value="0.287500">+28.7%</td>
+              <td class="num" data-value="0.1027">$103M</td>
+              <td data-value="Mixed / Watch">
+                <span class="badge badge-grey">Mixed / Watch</span>
+                <div class="why-text">Gained 28.7% after announcing the dosing of the first two patients in its Phase 2 basket trial for PLX-200. Clinical trial progress is a positive milestone, but early-stage biotech results carry high inherent trial risks.</div>
+              </td>
+            </tr><tr data-dir="gainer" data-cap="small" data-search="aplm apollomics, inc. rose 25.5% after reaching an amicable settlement and restructuring its asian collaboration for vebreltinib.">
+              <th scope="row" data-value="APLM">
+                <strong>APLM</strong>
+                <span class="sub">Apollomics, Inc.</span>
+              </th>
+              <td class="num" data-value="21.0000">$21.00</td>
+              <td class="num pos" data-value="0.255230">+25.5%</td>
+              <td class="num" data-value="0.0612">$61M</td>
+              <td data-value="Likely Sustained">
+                <span class="badge badge-blue">Likely Sustained</span>
+                <div class="why-text">Rose 25.5% after reaching an amicable settlement and restructuring its Asian collaboration for vebreltinib. A formal legal settlement and restructured partnership represent a concrete corporate milestone.</div>
+              </td>
+            </tr><tr data-dir="gainer" data-cap="small" data-search="anna aleanna, inc. increased 17.8% alongside the release of its third-quarter 2026 financial results.">
+              <th scope="row" data-value="ANNA">
+                <strong>ANNA</strong>
+                <span class="sub">AleAnna, Inc.</span>
+              </th>
+              <td class="num" data-value="2.4100">$2.41</td>
+              <td class="num pos" data-value="0.178484">+17.8%</td>
+              <td class="num" data-value="0.0992">$99M</td>
+              <td data-value="Mixed / Watch">
+                <span class="badge badge-grey">Mixed / Watch</span>
+                <div class="why-text">Increased 17.8% alongside the release of its third-quarter 2026 financial results. Earnings reports provide audited results, but micro-cap liquidity can amplify short-term price reactions.</div>
+              </td>
+            </tr><tr data-dir="loser" data-cap="small" data-search="lvwr livewire group, inc. plummeted 62.2% after the nyse commenced delisting proceedings and the company filed for chapter 11 bankruptcy.">
+              <th scope="row" data-value="LVWR">
+                <strong>LVWR</strong>
+                <span class="sub">LiveWire Group, Inc.</span>
+              </th>
+              <td class="num" data-value="0.5021">$0.50</td>
+              <td class="num neg" data-value="-0.622481">-62.2%</td>
+              <td class="num" data-value="0.1031">$103M</td>
+              <td data-value="Likely Sustained">
+                <span class="badge badge-blue">Likely Sustained</span>
+                <div class="why-text">Plummeted 62.2% after the NYSE commenced delisting proceedings and the company filed for Chapter 11 bankruptcy. Voluntary Chapter 11 bankruptcy filing and exchange delisting proceedings represent fundamental structural distress.</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Halal ETFs &amp; Mutual Funds Screener</h2>
+      <div tabindex="0" role="region" aria-labelledby="halal-cap" class="table-wrapper">
+        <table id="halal-table">
+          <caption id="halal-cap">11 US Shariah ETFs &amp; 5 Halal Mutual Funds (*Since Inception for funds &lt; 5 yrs)</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text"><button type="button" aria-description="Sortable" commandfor="halal-table" command="--sort">Fund</button></th>
+              <th scope="col" data-type="text"><button type="button" aria-description="Sortable" commandfor="halal-table" command="--sort">Type</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="halal-table" command="--sort">Close</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="halal-table" command="--sort">1D</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="halal-table" command="--sort">5D</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="halal-table" command="--sort">1M</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="halal-table" command="--sort">YTD</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="halal-table" command="--sort">5Y/SI</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-value="SPTE">
+                <strong>SPTE</strong>
+                <span class="sub">SP Funds Halal Tech</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="39.1600">$39.16</td>
+              <td class="num pos" data-value="0.017407">+1.74%</td>
+              <td class="num neg" data-value="-0.038074">-3.81%</td>
+              <td class="num neg" data-value="-0.125502">-12.55%</td>
+              <td class="num pos" data-value="0.112500">+11.25%</td>
+              <td class="num pos" data-value="0.943424">+94.3%* '23</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="AMGR">
+                <strong>AMGR</strong>
+                <span class="sub">Amana Growth ETF</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="22.4100">$22.41</td>
+              <td class="num pos" data-value="0.011738">+1.17%</td>
+              <td class="num neg" data-value="-0.031128">-3.11%</td>
+              <td class="num neg" data-value="-0.097099">-9.71%</td>
+              <td class="num muted" data-value="-999.000000">—</td>
+              <td class="num neg" data-value="-0.102882">-10.3%* '26</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="AMEM">
+                <strong>AMEM</strong>
+                <span class="sub">Amana Developing World ETF</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="20.9300">$20.93</td>
+              <td class="num pos" data-value="0.011111">+1.11%</td>
+              <td class="num neg" data-value="-0.021505">-2.15%</td>
+              <td class="num neg" data-value="-0.082822">-8.28%</td>
+              <td class="num muted" data-value="-999.000000">—</td>
+              <td class="num neg" data-value="-0.154685">-15.5%* '26</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="MNZL">
+                <strong>MNZL</strong>
+                <span class="sub">Manzil Halal US Large Cap</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="58.0200">$58.02</td>
+              <td class="num pos" data-value="0.008693">+0.87%</td>
+              <td class="num neg" data-value="-0.031871">-3.19%</td>
+              <td class="num neg" data-value="-0.057199">-5.72%</td>
+              <td class="num pos" data-value="0.124855">+12.49%</td>
+              <td class="num pos" data-value="0.156929">+15.7%* '25</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="SPWO">
+                <strong>SPWO</strong>
+                <span class="sub">SP Funds World ex-US</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="27.9100">$27.91</td>
+              <td class="num pos" data-value="0.007581">+0.76%</td>
+              <td class="num neg" data-value="-0.047115">-4.71%</td>
+              <td class="num neg" data-value="-0.102861">-10.29%</td>
+              <td class="num pos" data-value="0.022344">+2.23%</td>
+              <td class="num pos" data-value="0.414597">+41.5%* '23</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="AMEI">
+                <strong>AMEI</strong>
+                <span class="sub">Amana Income ETF</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="25.6600">$25.66</td>
+              <td class="num pos" data-value="0.007460">+0.75%</td>
+              <td class="num neg" data-value="-0.028398">-2.84%</td>
+              <td class="num neg" data-value="-0.053486">-5.35%</td>
+              <td class="num muted" data-value="-999.000000">—</td>
+              <td class="num pos" data-value="0.005486">+0.5%* '26</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="HLAL">
+                <strong>HLAL</strong>
+                <span class="sub">Wahed FTSE USA Shariah</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="64.3000">$64.30</td>
+              <td class="num pos" data-value="0.006575">+0.66%</td>
+              <td class="num neg" data-value="-0.032355">-3.24%</td>
+              <td class="num neg" data-value="-0.089364">-8.94%</td>
+              <td class="num pos" data-value="0.036595">+3.66%</td>
+              <td class="num pos" data-value="0.562956">+56.3%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="SPUS">
+                <strong>SPUS</strong>
+                <span class="sub">SP Funds S&amp;P 500 Sharia</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="52.4200">$52.42</td>
+              <td class="num pos" data-value="0.005756">+0.58%</td>
+              <td class="num neg" data-value="-0.036397">-3.64%</td>
+              <td class="num neg" data-value="-0.092137">-9.21%</td>
+              <td class="num pos" data-value="0.026434">+2.64%</td>
+              <td class="num pos" data-value="0.620903">+62.1%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="UMMA">
+                <strong>UMMA</strong>
+                <span class="sub">Wahed Islamic World</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="32.5500">$32.55</td>
+              <td class="num pos" data-value="0.003700">+0.37%</td>
+              <td class="num neg" data-value="-0.037836">-3.78%</td>
+              <td class="num neg" data-value="-0.075547">-7.55%</td>
+              <td class="num pos" data-value="0.099291">+9.93%</td>
+              <td class="num pos" data-value="0.291667">+29.2%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="SPRE">
+                <strong>SPRE</strong>
+                <span class="sub">SP Funds Halal REIT</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="18.6000">$18.60</td>
+              <td class="num pos" data-value="0.001616">+0.16%</td>
+              <td class="num neg" data-value="-0.021568">-2.16%</td>
+              <td class="num neg" data-value="-0.031754">-3.18%</td>
+              <td class="num neg" data-value="-0.050051">-5.01%</td>
+              <td class="num neg" data-value="-0.289805">-29.0%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="SPSK">
+                <strong>SPSK</strong>
+                <span class="sub">Global Sukuk</span>
+              </th>
+              <td data-value="ETF"><span class="pill">ETF</span></td>
+              <td class="num" data-value="17.4400">$17.44</td>
+              <td class="num pos" data-value="0.001148">+0.11%</td>
+              <td class="num pos" data-value="0.001723">+0.17%</td>
+              <td class="num neg" data-value="-0.005701">-0.57%</td>
+              <td class="num neg" data-value="-0.044907">-4.49%</td>
+              <td class="num neg" data-value="-0.116962">-11.7%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="AMAGX">
+                <strong>AMAGX</strong>
+                <span class="sub">Amana Growth Fund</span>
+              </th>
+              <td data-value="Mutual Fund"><span class="pill">Mutual Fund</span></td>
+              <td class="num" data-value="94.4000">$94.40</td>
+              <td class="num pos" data-value="0.011356">+1.14%</td>
+              <td class="num neg" data-value="-0.030403">-3.04%</td>
+              <td class="num neg" data-value="-0.095959">-9.60%</td>
+              <td class="num pos" data-value="0.009194">+0.92%</td>
+              <td class="num pos" data-value="0.322685">+32.3%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="AMDWX">
+                <strong>AMDWX</strong>
+                <span class="sub">Amana Developing World</span>
+              </th>
+              <td data-value="Mutual Fund"><span class="pill">Mutual Fund</span></td>
+              <td class="num" data-value="15.7600">$15.76</td>
+              <td class="num pos" data-value="0.010256">+1.03%</td>
+              <td class="num neg" data-value="-0.018680">-1.87%</td>
+              <td class="num neg" data-value="-0.084253">-8.43%</td>
+              <td class="num pos" data-value="0.016119">+1.61%</td>
+              <td class="num pos" data-value="0.163959">+16.4%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="AMANX">
+                <strong>AMANX</strong>
+                <span class="sub">Amana Income Fund</span>
+              </th>
+              <td data-value="Mutual Fund"><span class="pill">Mutual Fund</span></td>
+              <td class="num" data-value="78.2100">$78.21</td>
+              <td class="num pos" data-value="0.006693">+0.67%</td>
+              <td class="num neg" data-value="-0.027360">-2.74%</td>
+              <td class="num neg" data-value="-0.052000">-5.20%</td>
+              <td class="num pos" data-value="0.104973">+10.50%</td>
+              <td class="num pos" data-value="0.188602">+18.9%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="ADJEX">
+                <strong>ADJEX</strong>
+                <span class="sub">Azzad Ethical Fund</span>
+              </th>
+              <td data-value="Mutual Fund"><span class="pill">Mutual Fund</span></td>
+              <td class="num" data-value="17.3400">$17.34</td>
+              <td class="num pos" data-value="0.006384">+0.64%</td>
+              <td class="num neg" data-value="-0.038270">-3.83%</td>
+              <td class="num neg" data-value="-0.026936">-2.69%</td>
+              <td class="num pos" data-value="0.064457">+6.45%</td>
+              <td class="num neg" data-value="-0.156204">-15.6%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="IMANX">
+                <strong>IMANX</strong>
+                <span class="sub">Iman Fund (DJ Islamic)</span>
+              </th>
+              <td data-value="Mutual Fund"><span class="pill">Mutual Fund</span></td>
+              <td class="num" data-value="20.5500">$20.55</td>
+              <td class="num pos" data-value="0.005874">+0.59%</td>
+              <td class="num neg" data-value="-0.029287">-2.93%</td>
+              <td class="num neg" data-value="-0.082999">-8.30%</td>
+              <td class="num pos" data-value="0.083861">+8.39%</td>
+              <td class="num pos" data-value="0.190614">+19.1%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Interactive Diversification Checker (60-Day Movement)</h2>
+      <div class="controls">
+        <label for="anchor-select" style="font-size:13px;font-weight:700;">Compare all Halal funds against:</label>
+        <select id="anchor-select"><option value="ADJEX">ADJEX</option><option value="AMAGX">AMAGX</option><option value="AMANX">AMANX</option><option value="AMDWX">AMDWX</option><option value="AMEI">AMEI</option><option value="AMEM">AMEM</option><option value="AMGR">AMGR</option><option value="GLD">GLD</option><option value="HLAL">HLAL</option><option value="IMANX">IMANX</option><option value="MNZL">MNZL</option><option value="SPRE">SPRE</option><option value="SPSK">SPSK</option><option value="SPTE">SPTE</option><option value="SPUS" selected>SPUS</option><option value="SPWO">SPWO</option><option value="UMMA">UMMA</option></select>
+      </div>
+      <div id="corr-output" style="font-size:13px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>11 US Sectors &amp; Global Markets</h2>
+      <div tabindex="0" role="region" aria-labelledby="sec-cap" class="table-wrapper" style="margin-bottom: 16px;">
+        <table id="sectors-table">
+          <caption id="sec-cap">11 US Sectors</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text"><button type="button" aria-description="Sortable" commandfor="sectors-table" command="--sort">Sector</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="sectors-table" command="--sort">Close</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="sectors-table" command="--sort">1D</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="sectors-table" command="--sort">5D</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="sectors-table" command="--sort">1M</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="sectors-table" command="--sort">YTD</button></th>
+            </tr>
+          </thead>
+          <tbody><tr>
+              <th scope="row" data-value="Comm. Services">
+                <strong>Comm. Services</strong>
+                <span class="sub">XLC</span>
+              </th>
+              <td class="num" data-value="110.9800">$110.98</td>
+              <td class="num pos" data-value="0.013238">+1.32%</td>
+              <td class="num pos" data-value="0.027307">+2.73%</td>
+              <td class="num pos" data-value="0.021915">+2.19%</td>
+              <td class="num neg" data-value="-0.057255">-5.73%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Technology">
+                <strong>Technology</strong>
+                <span class="sub">XLK</span>
+              </th>
+              <td class="num" data-value="156.0700">$156.07</td>
+              <td class="num pos" data-value="0.012127">+1.21%</td>
+              <td class="num neg" data-value="-0.029476">-2.95%</td>
+              <td class="num neg" data-value="-0.104898">-10.49%</td>
+              <td class="num pos" data-value="0.084045">+8.40%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Consumer Disc.">
+                <strong>Consumer Disc.</strong>
+                <span class="sub">XLY</span>
+              </th>
+              <td class="num" data-value="115.2700">$115.27</td>
+              <td class="num pos" data-value="0.007957">+0.80%</td>
+              <td class="num neg" data-value="-0.039016">-3.90%</td>
+              <td class="num neg" data-value="-0.047277">-4.73%</td>
+              <td class="num neg" data-value="-0.034670">-3.47%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Industrials">
+                <strong>Industrials</strong>
+                <span class="sub">XLI</span>
+              </th>
+              <td class="num" data-value="163.5300">$163.53</td>
+              <td class="num pos" data-value="0.006586">+0.66%</td>
+              <td class="num neg" data-value="-0.041723">-4.17%</td>
+              <td class="num neg" data-value="-0.043516">-4.35%</td>
+              <td class="num pos" data-value="0.054216">+5.42%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Real Estate">
+                <strong>Real Estate</strong>
+                <span class="sub">XLRE</span>
+              </th>
+              <td class="num" data-value="43.5700">$43.57</td>
+              <td class="num pos" data-value="0.004611">+0.46%</td>
+              <td class="num neg" data-value="-0.017809">-1.78%</td>
+              <td class="num neg" data-value="-0.022875">-2.29%</td>
+              <td class="num pos" data-value="0.079802">+7.98%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Materials">
+                <strong>Materials</strong>
+                <span class="sub">XLB</span>
+              </th>
+              <td class="num" data-value="49.8600">$49.86</td>
+              <td class="num pos" data-value="0.002211">+0.22%</td>
+              <td class="num neg" data-value="-0.051911">-5.19%</td>
+              <td class="num neg" data-value="-0.059600">-5.96%</td>
+              <td class="num pos" data-value="0.099449">+9.94%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Health Care">
+                <strong>Health Care</strong>
+                <span class="sub">XLV</span>
+              </th>
+              <td class="num" data-value="179.4600">$179.46</td>
+              <td class="num neg" data-value="-0.001002">-0.10%</td>
+              <td class="num neg" data-value="-0.031934">-3.19%</td>
+              <td class="num neg" data-value="-0.050225">-5.02%</td>
+              <td class="num pos" data-value="0.159302">+15.93%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Financials">
+                <strong>Financials</strong>
+                <span class="sub">XLF</span>
+              </th>
+              <td class="num" data-value="54.3100">$54.31</td>
+              <td class="num neg" data-value="-0.006585">-0.66%</td>
+              <td class="num neg" data-value="-0.037910">-3.79%</td>
+              <td class="num neg" data-value="-0.073682">-7.37%</td>
+              <td class="num neg" data-value="-0.008399">-0.84%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Consumer Staples">
+                <strong>Consumer Staples</strong>
+                <span class="sub">XLP</span>
+              </th>
+              <td class="num" data-value="89.2800">$89.28</td>
+              <td class="num neg" data-value="-0.007007">-0.70%</td>
+              <td class="num neg" data-value="-0.036061">-3.61%</td>
+              <td class="num neg" data-value="-0.023729">-2.37%</td>
+              <td class="num pos" data-value="0.149331">+14.93%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Utilities">
+                <strong>Utilities</strong>
+                <span class="sub">XLU</span>
+              </th>
+              <td class="num" data-value="41.8100">$41.81</td>
+              <td class="num neg" data-value="-0.024953">-2.50%</td>
+              <td class="num neg" data-value="-0.058545">-5.85%</td>
+              <td class="num neg" data-value="-0.045869">-4.59%</td>
+              <td class="num neg" data-value="-0.020614">-2.06%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Energy">
+                <strong>Energy</strong>
+                <span class="sub">XLE</span>
+              </th>
+              <td class="num" data-value="58.8200">$58.82</td>
+              <td class="num neg" data-value="-0.048066">-4.81%</td>
+              <td class="num neg" data-value="-0.065014">-6.50%</td>
+              <td class="num neg" data-value="-0.071801">-7.18%</td>
+              <td class="num pos" data-value="0.315589">+31.56%</td>
+            </tr></tbody>
+        </table>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="glob-cap" class="table-wrapper">
+        <table id="global-table">
+          <caption id="glob-cap">Global Markets</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text"><button type="button" aria-description="Sortable" commandfor="global-table" command="--sort">Region / Country</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="global-table" command="--sort">Close</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="global-table" command="--sort">1D</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="global-table" command="--sort">5D</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="global-table" command="--sort">1M</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="global-table" command="--sort">YTD</button></th>
+            </tr>
+          </thead>
+          <tbody><tr>
+              <th scope="row" data-value="India">
+                <strong>India</strong>
+                <span class="sub">INDA</span>
+              </th>
+              <td class="num" data-value="53.3100">$53.31</td>
+              <td class="num pos" data-value="0.016397">+1.64%</td>
+              <td class="num pos" data-value="0.013691">+1.37%</td>
+              <td class="num pos" data-value="0.033340">+3.33%</td>
+              <td class="num neg" data-value="-0.013691">-1.37%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="China">
+                <strong>China</strong>
+                <span class="sub">MCHI</span>
+              </th>
+              <td class="num" data-value="47.4200">$47.42</td>
+              <td class="num pos" data-value="0.016288">+1.63%</td>
+              <td class="num pos" data-value="0.018033">+1.80%</td>
+              <td class="num neg" data-value="-0.064510">-6.45%</td>
+              <td class="num neg" data-value="-0.210588">-21.06%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Emerging Markets">
+                <strong>Emerging Markets</strong>
+                <span class="sub">EEM</span>
+              </th>
+              <td class="num" data-value="57.3000">$57.30</td>
+              <td class="num pos" data-value="0.005263">+0.53%</td>
+              <td class="num neg" data-value="-0.030949">-3.09%</td>
+              <td class="num neg" data-value="-0.076402">-7.64%</td>
+              <td class="num pos" data-value="0.047341">+4.73%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Total Intl (ex-US)">
+                <strong>Total Intl (ex-US)</strong>
+                <span class="sub">VXUS</span>
+              </th>
+              <td class="num" data-value="78.2600">$78.26</td>
+              <td class="num pos" data-value="0.001664">+0.17%</td>
+              <td class="num neg" data-value="-0.028188">-2.82%</td>
+              <td class="num neg" data-value="-0.062081">-6.21%</td>
+              <td class="num pos" data-value="0.037381">+3.74%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Japan">
+                <strong>Japan</strong>
+                <span class="sub">EWJ</span>
+              </th>
+              <td class="num" data-value="87.2300">$87.23</td>
+              <td class="num pos" data-value="0.001378">+0.14%</td>
+              <td class="num neg" data-value="-0.038894">-3.89%</td>
+              <td class="num neg" data-value="-0.053083">-5.31%</td>
+              <td class="num pos" data-value="0.080381">+8.04%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Saudi Arabia">
+                <strong>Saudi Arabia</strong>
+                <span class="sub">KSA</span>
+              </th>
+              <td class="num" data-value="35.1700">$35.17</td>
+              <td class="num pos" data-value="0.001139">+0.11%</td>
+              <td class="num neg" data-value="-0.014017">-1.40%</td>
+              <td class="num neg" data-value="-0.024140">-2.41%</td>
+              <td class="num neg" data-value="-0.034057">-3.41%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="Europe">
+                <strong>Europe</strong>
+                <span class="sub">VGK</span>
+              </th>
+              <td class="num" data-value="84.1400">$84.14</td>
+              <td class="num muted" data-value="-0.000356">-0.04%</td>
+              <td class="num neg" data-value="-0.024464">-2.45%</td>
+              <td class="num neg" data-value="-0.059468">-5.95%</td>
+              <td class="num pos" data-value="0.006339">+0.63%</td>
+            </tr>
+<tr>
+              <th scope="row" data-value="United Kingdom">
+                <strong>United Kingdom</strong>
+                <span class="sub">EWU</span>
+              </th>
+              <td class="num" data-value="46.3200">$46.32</td>
+              <td class="num neg" data-value="-0.007712">-0.77%</td>
+              <td class="num neg" data-value="-0.027912">-2.79%</td>
+              <td class="num neg" data-value="-0.031368">-3.14%</td>
+              <td class="num pos" data-value="0.053206">+5.32%</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What to Watch Next</h2>
+      <ul style="margin:0; padding-left:20px;"><li>Continued volatility in energy commodities following today&#x27;s sharp crude oil selloff</li><li>Performance of growth-oriented Halal ETFs like SPTE relative to broader market benchmarks</li></ul>
+    </section>
+
+    <div id="sort-status" role="status" class="sr-only"></div>
+    <footer>Halal Market Brief &middot; Public market data &amp; educational commentary only. Not financial advice.</footer>
+  </main>
+
+  <script>
+    const CORR_MATRIX = {"ADJEX": {"AMAGX": 0.918, "AMANX": 0.864, "AMDWX": 0.891, "AMEI": 0.819, "AMEM": 0.888, "AMGR": 0.913, "GLD": 0.49, "HLAL": 0.899, "IMANX": 0.909, "MNZL": 0.934, "SPRE": 0.455, "SPSK": 0.107, "SPTE": 0.892, "SPUS": 0.909, "SPWO": 0.918, "UMMA": 0.924}, "AMAGX": {"ADJEX": 0.918, "AMANX": 0.892, "AMDWX": 0.927, "AMEI": 0.824, "AMEM": 0.928, "AMGR": 0.998, "GLD": 0.469, "HLAL": 0.974, "IMANX": 0.973, "MNZL": 0.965, "SPRE": 0.431, "SPSK": 0.098, "SPTE": 0.963, "SPUS": 0.979, "SPWO": 0.959, "UMMA": 0.945}, "AMANX": {"ADJEX": 0.864, "AMAGX": 0.892, "AMDWX": 0.833, "AMEI": 0.959, "AMEM": 0.843, "AMGR": 0.89, "GLD": 0.489, "HLAL": 0.864, "IMANX": 0.908, "MNZL": 0.933, "SPRE": 0.659, "SPSK": 0.217, "SPTE": 0.815, "SPUS": 0.895, "SPWO": 0.859, "UMMA": 0.893}, "AMDWX": {"ADJEX": 0.891, "AMAGX": 0.927, "AMANX": 0.833, "AMEI": 0.788, "AMEM": 0.979, "AMGR": 0.922, "GLD": 0.604, "HLAL": 0.91, "IMANX": 0.93, "MNZL": 0.913, "SPRE": 0.452, "SPSK": 0.187, "SPTE": 0.917, "SPUS": 0.908, "SPWO": 0.955, "UMMA": 0.939}, "AMEI": {"ADJEX": 0.819, "AMAGX": 0.824, "AMANX": 0.959, "AMDWX": 0.788, "AMEM": 0.774, "AMGR": 0.82, "GLD": 0.425, "HLAL": 0.774, "IMANX": 0.831, "MNZL": 0.88, "SPRE": 0.666, "SPSK": 0.219, "SPTE": 0.718, "SPUS": 0.811, "SPWO": 0.776, "UMMA": 0.835}, "AMEM": {"ADJEX": 0.888, "AMAGX": 0.928, "AMANX": 0.843, "AMDWX": 0.979, "AMEI": 0.774, "AMGR": 0.925, "GLD": 0.609, "HLAL": 0.922, "IMANX": 0.936, "MNZL": 0.912, "SPRE": 0.469, "SPSK": 0.206, "SPTE": 0.929, "SPUS": 0.917, "SPWO": 0.965, "UMMA": 0.936}, "AMGR": {"ADJEX": 0.913, "AMAGX": 0.998, "AMANX": 0.89, "AMDWX": 0.922, "AMEI": 0.82, "AMEM": 0.925, "GLD": 0.465, "HLAL": 0.976, "IMANX": 0.973, "MNZL": 0.965, "SPRE": 0.431, "SPSK": 0.106, "SPTE": 0.962, "SPUS": 0.98, "SPWO": 0.957, "UMMA": 0.942}, "GLD": {"ADJEX": 0.49, "AMAGX": 0.469, "AMANX": 0.489, "AMDWX": 0.604, "AMEI": 0.425, "AMEM": 0.609, "AMGR": 0.465, "HLAL": 0.47, "IMANX": 0.544, "MNZL": 0.483, "SPRE": 0.452, "SPSK": 0.374, "SPTE": 0.458, "SPUS": 0.478, "SPWO": 0.524, "UMMA": 0.547}, "HLAL": {"ADJEX": 0.899, "AMAGX": 0.974, "AMANX": 0.864, "AMDWX": 0.91, "AMEI": 0.774, "AMEM": 0.922, "AMGR": 0.976, "GLD": 0.47, "IMANX": 0.981, "MNZL": 0.953, "SPRE": 0.413, "SPSK": 0.126, "SPTE": 0.973, "SPUS": 0.993, "SPWO": 0.955, "UMMA": 0.924}, "IMANX": {"ADJEX": 0.909, "AMAGX": 0.973, "AMANX": 0.908, "AMDWX": 0.93, "AMEI": 0.831, "AMEM": 0.936, "AMGR": 0.973, "GLD": 0.544, "HLAL": 0.981, "MNZL": 0.966, "SPRE": 0.495, "SPSK": 0.161, "SPTE": 0.95, "SPUS": 0.983, "SPWO": 0.955, "UMMA": 0.946}, "MNZL": {"ADJEX": 0.934, "AMAGX": 0.965, "AMANX": 0.933, "AMDWX": 0.913, "AMEI": 0.88, "AMEM": 0.912, "AMGR": 0.965, "GLD": 0.483, "HLAL": 0.953, "IMANX": 0.966, "SPRE": 0.508, "SPSK": 0.18, "SPTE": 0.922, "SPUS": 0.966, "SPWO": 0.936, "UMMA": 0.944}, "SPRE": {"ADJEX": 0.455, "AMAGX": 0.431, "AMANX": 0.659, "AMDWX": 0.452, "AMEI": 0.666, "AMEM": 0.469, "AMGR": 0.431, "GLD": 0.452, "HLAL": 0.413, "IMANX": 0.495, "MNZL": 0.508, "SPSK": 0.374, "SPTE": 0.359, "SPUS": 0.447, "SPWO": 0.426, "UMMA": 0.477}, "SPSK": {"ADJEX": 0.107, "AMAGX": 0.098, "AMANX": 0.217, "AMDWX": 0.187, "AMEI": 0.219, "AMEM": 0.206, "AMGR": 0.106, "GLD": 0.374, "HLAL": 0.126, "IMANX": 0.161, "MNZL": 0.18, "SPRE": 0.374, "SPTE": 0.092, "SPUS": 0.141, "SPWO": 0.123, "UMMA": 0.155}, "SPTE": {"ADJEX": 0.892, "AMAGX": 0.963, "AMANX": 0.815, "AMDWX": 0.917, "AMEI": 0.718, "AMEM": 0.929, "AMGR": 0.962, "GLD": 0.458, "HLAL": 0.973, "IMANX": 0.95, "MNZL": 0.922, "SPRE": 0.359, "SPSK": 0.092, "SPUS": 0.968, "SPWO": 0.974, "UMMA": 0.929}, "SPUS": {"ADJEX": 0.909, "AMAGX": 0.979, "AMANX": 0.895, "AMDWX": 0.908, "AMEI": 0.811, "AMEM": 0.917, "AMGR": 0.98, "GLD": 0.478, "HLAL": 0.993, "IMANX": 0.983, "MNZL": 0.966, "SPRE": 0.447, "SPSK": 0.141, "SPTE": 0.968, "SPWO": 0.956, "UMMA": 0.938}, "SPWO": {"ADJEX": 0.918, "AMAGX": 0.959, "AMANX": 0.859, "AMDWX": 0.955, "AMEI": 0.776, "AMEM": 0.965, "AMGR": 0.957, "GLD": 0.524, "HLAL": 0.955, "IMANX": 0.955, "MNZL": 0.936, "SPRE": 0.426, "SPSK": 0.123, "SPTE": 0.974, "SPUS": 0.956, "UMMA": 0.963}, "UMMA": {"ADJEX": 0.924, "AMAGX": 0.945, "AMANX": 0.893, "AMDWX": 0.939, "AMEI": 0.835, "AMEM": 0.936, "AMGR": 0.942, "GLD": 0.547, "HLAL": 0.924, "IMANX": 0.946, "MNZL": 0.944, "SPRE": 0.477, "SPSK": 0.155, "SPTE": 0.929, "SPUS": 0.938, "SPWO": 0.963}};
+    const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+    const statusEl = document.getElementById('sort-status');
+
+    function initSortableTable(table) {
+      if (!table || !table.tHead || !table.tBodies[0]) return;
+      const tbody = table.tBodies[0];
+      function sortBy(button) {
+        const th = button.closest('th');
+        const dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+        for (const h of table.tHead.rows[0].cells) h.removeAttribute('aria-sort');
+        th.setAttribute('aria-sort', dir);
+        const factor = dir === 'ascending' ? 1 : -1;
+        const type = th.dataset.type || 'text';
+        const idx = th.cellIndex;
+        const rows = [...tbody.rows];
+        rows.sort((a, b) => {
+          const va = a.cells[idx]?.dataset.value ?? a.cells[idx]?.textContent.trim() ?? '';
+          const vb = b.cells[idx]?.dataset.value ?? b.cells[idx]?.textContent.trim() ?? '';
+          return factor * (type === 'number' ? Number(va) - Number(vb) : collator.compare(va, vb));
+        });
+        for (const row of rows) {
+          if (typeof tbody.moveBefore === 'function') tbody.moveBefore(row, null);
+          else tbody.appendChild(row);
+        }
+        statusEl.textContent = `Sorted by ${button.textContent.trim()}, ${dir}, ${rows.length} rows`;
+      }
+      table.addEventListener('command', (ev) => {
+        if (ev.command === '--sort') sortBy(ev.source);
+      });
+      if (!('commandForElement' in HTMLButtonElement.prototype)) {
+        for (const btn of table.tHead.querySelectorAll('button[command="--sort"]')) {
+          btn.addEventListener('click', () => sortBy(btn));
+        }
+      }
+    }
+
+    document.querySelectorAll('table[id]').forEach(initSortableTable);
+
+    // Mover filters + search
+    let activeFilter = 'all';
+    const moverRows = [...document.querySelectorAll('#movers-table tbody tr[data-dir]')];
+    const searchInput = document.getElementById('mover-search');
+    function applyMoverFilter() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      for (const row of moverRows) {
+        const matchFilter =
+          activeFilter === 'all' ||
+          row.dataset.dir === activeFilter ||
+          row.dataset.cap === activeFilter;
+        const matchSearch = !q || (row.dataset.search || '').includes(q);
+        row.hidden = !(matchFilter && matchSearch);
+      }
+    }
+    document.querySelectorAll('.chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.chip-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        applyMoverFilter();
+      });
+    });
+    if (searchInput) searchInput.addEventListener('input', applyMoverFilter);
+
+    // Interactive Diversification Explorer
+    const anchorSel = document.getElementById('anchor-select');
+    const corrOut = document.getElementById('corr-output');
+    function renderCorr() {
+      if (!anchorSel || !corrOut) return;
+      const a = anchorSel.value;
+      const map = CORR_MATRIX[a] || {};
+      const entries = Object.entries(map).map(([sym, r]) => ({ sym, r }));
+      const same = entries.filter((e) => e.r >= 0.85).sort((x, y) => y.r - x.r);
+      const mod = entries.filter((e) => e.r >= 0.45 && e.r < 0.85).sort((x, y) => x.r - y.r);
+      const div = entries.filter((e) => e.r < 0.45).sort((x, y) => Math.abs(x.r) - Math.abs(y.r));
+      const fmt = (arr) => arr.length ? arr.map((e) => `<strong>${e.sym}</strong> (${Math.round(e.r * 100)}%)`).join(', ') : '<span class="muted">None</span>';
+      corrOut.innerHTML = `
+        <p class="muted" style="margin:0 0 8px;font-size:12px;">100% = moves in lockstep with <strong>${a}</strong> (redundant) &middot; near 0% = moves independently (best diversification)</p>
+        <ul style="margin:0;padding-left:20px;">
+          <li style="margin-bottom:6px;"><span class="neg">Same bet as ${a} (85%+ — pick one):</span> ${fmt(same)}</li>
+          <li style="margin-bottom:6px;"><span style="color:var(--amber);font-weight:700;">Moderate diversifiers (45%–84%):</span> ${fmt(mod)}</li>
+          <li><span class="pos">True diversifiers (&lt; 45%):</span> ${fmt(div)}</li>
+        </ul>`;
+    }
+    if (anchorSel) {
+      anchorSel.addEventListener('change', renderCorr);
+      renderCorr();
+    }
+  </script>
+</body>
+</html>
