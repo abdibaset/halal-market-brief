@@ -154,9 +154,6 @@
     tbody td.num { text-align: right; white-space: nowrap; }
     .sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
     .why-text { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
-    .thesis-toggle { margin-top: 4px; }
-    .thesis-toggle summary { font-size: 11px; color: var(--accent); cursor: pointer; font-weight: 600; }
-    .thesis-toggle[open] .why-text { max-width: 340px; white-space: normal; }
     .src-link { margin-top: 4px; font-size: 11px; }
     .src-link a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .src-link a:hover { text-decoration: underline; }
@@ -169,7 +166,7 @@
   <main class="wrap">
     <header class="hero">
       <div class="hero-kicker">Halal Market Brief &middot; 2026-12-11</div>
-      <h1>Nasdaq Bounces and Tech Rally Lifts Markets As Oil Slides</h1>
+      <h1>Nasdaq Rebounds While Energy Slips Amid Macro Pressures</h1>
       <div class="hero-meta">
         <span class="badge badge-blue">Mixed / Rotation</span>
         <span>Daily Market Intelligence &middot; Shariah-Compliant Benchmarks &amp; Research</span>
@@ -210,12 +207,12 @@
 
     <section class="card">
       <h2>The Big Picture &amp; Policy Watch</h2>
-      <p style="margin-top:0;">During today&#x27;s regular US trading session, the Nasdaq Composite rose 1.09% and the S&amp;P 500 gained 0.28%, while the Dow Jones fell 0.31% and the Russell 2000 dipped 0.26%. Globally, Asian markets saw positive traction with India&#x27;s INDA up 1.64% and China&#x27;s MCHI up 1.63%, while European and UK equities finished slightly lower.</p>
-      <ul style="margin: 8px 0 12px; padding-left: 20px;"><li>Crude oil prices fell sharply by 5.47% to $128.87 per barrel, offering potential relief on inflationary pressures as energy normalization trends take shape.</li><li>The Federal Reserve&#x27;s recent quarter-point interest rate hike and ongoing concerns over inflation continue to shape macro sentiment across fixed income and equity markets.</li><li>The US Dollar Index (UUP) eased 0.33%, while long-duration bonds (TLT) ticked up 0.28%, reflecting a minor dip in long-term Treasury yields.</li></ul>
-      <p style="margin:0;"><strong>Sector Rotation:</strong> Communication Services (+1.32%) and Technology (+1.21%) led the regular US session higher, buoyed by a bounce in semiconductors and AI-related hardware providers. Conversely, Energy (-4.81%) and Utilities (-2.50%) lagged significantly as crude oil prices tumbled. Halal-compliant tech and growth benchmarks such as SPTE (+1.74%) and AMGR (+1.17%) outperformed broader value equivalents.</p>
+      <p style="margin-top:0;">US indices finished the regular session with a mixed tone as the Nasdaq gained 1.09% and the S&amp;P 500 rose 0.28%, while the Dow Jones slipped 0.31% and the Russell 2000 dipped 0.26%. Global markets trended higher in select regions, with India and China leading gains with 1.64% and 1.63% increases respectively during the session.</p>
+      <ul style="margin: 8px 0 12px; padding-left: 20px;"><li>The Federal Reserve&#x27;s recent quarter-point interest rate hike and lingering inflation concerns weighed on investor sentiment throughout the week.</li><li>Crude oil prices experienced a sharp pullback, falling 5.47% to $128.87, potentially easing future headline inflation pressures.</li><li>The CBOE Volatility Index (VIX) declined 11.36% to $23.25, retreating from recent spikes as markets absorbed macro policy updates.</li></ul>
+      <p style="margin:0;"><strong>Sector Rotation:</strong> Communication Services and Technology led the daily session with gains of 1.32% and 1.21%, rebounding alongside semiconductor strength, while Energy and Utilities lagged significantly, dropping 4.81% and 2.50% following oil&#x27;s retreat. Halal-screened ETFs reflected this tech-led bounce, with SP Funds Halal Tech (SPTE) rising 1.74% and Amana Growth (AMGR) advancing 1.17%.</p>
       <div class="concept-box">
         <strong>Market Concept of the Day &middot; Defensive Rotation</strong>
-        <p style="margin:4px 0 0; font-size: 13px;">Defensive rotation occurs when investors shift capital out of economically sensitive sectors like Energy and into defensive or high-growth tech areas. Today, this was illustrated as the Energy sector dropped 4.81% while Communication Services and Technology posted gains of over 1.2% each.</p>
+        <p style="margin:4px 0 0; font-size: 13px;">Investors frequently shift capital out of economically sensitive or high-volatility areas like energy and into defensive or cash-generative sectors when macro uncertainty rises. This dynamic was visible as energy stocks tumbled 4.81% while communication services outperformed with a 1.32% gain.</p>
       </div>
     </section>
 
@@ -234,367 +231,390 @@
           <caption id="spotlight-cap">Shariah-compliant S&amp;P 500 sector leaders &middot; click any column header to sort</caption>
           <thead>
             <tr>
-              <th scope="col" data-type="text"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">Stock</button></th>
-              <th scope="col" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">Sector (200D)</button></th>
-              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">Price</button></th>
+              <th scope="col" data-type="text"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">Stock &amp; Sector</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">Price / 52W Low</button></th>
               <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">WS Target</button></th>
-              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">Consensus</button></th>
-              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">Op Margin</button></th>
-              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">P/E</button></th>
-              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">52W Low</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">Analyst Consensus</button></th>
+              <th scope="col" class="num" data-type="number"><button type="button" aria-description="Sortable" commandfor="spotlight-table" command="--sort">Fundamentals</button></th>
+              <th scope="col" data-type="text">Thesis &amp; Key Risk</th>
             </tr>
           </thead>
           <tbody>
             
-        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="isrg intuitive surgical, inc. health care xlv buy">
+        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="isrg intuitive surgical, inc. health care xlv buy liquid health care leader followed by 57 wall street analysts.">
           <th scope="row" data-value="ISRG">
             <strong>ISRG</strong>
             <span class="sub">Intuitive Surgical, Inc.</span>
-            <details class="thesis-toggle"><summary>Thesis &amp; Risk</summary><div class="why-text">Intuitive Surgical develops robotic-assisted surgical systems that enhance minimally invasive care worldwide. Wall Street tracks its recurring revenue streams from instruments and system placements.<br><strong>Key Risk:</strong> High valuation multiples leave the stock sensitive to broader healthcare sector rotation and hospital capital expenditure cycles.</div></details>
+            <div style="margin-top:4px;"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></div>
           </th>
-          <td data-value="0.103158"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></td>
-          <td class="num" data-value="402.6700">$402.67</td>
-          <td class="num" data-value="0.224328"><strong>$493.00</strong><span class="sub pos">+22.4%</span></td>
-          <td class="num" data-value="40"><strong>Buy</strong><span class="sub">40B &middot; 12H &middot; 5S</span></td>
-          <td class="num" data-value="0.283650">28%<span class="sub">GM 67%</span></td>
-          <td class="num" data-value="48.1663">48.2x</td>
-          <td class="num" data-value="328.5700">$328.57</td>
+          <td class="num" data-value="402.6700"><strong>$402.67</strong><span class="sub">52W Low $328.57</span></td>
+          <td class="num" data-value="0.224328"><strong>$493.00</strong><span class="sub pos">+22.4% vs price</span></td>
+          <td class="num" data-value="40"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">40 Buy &middot; 12 Hold &middot; 5 Sell</span></td>
+          <td class="num" data-value="0.283650"><strong>Op 28%</strong><span class="sub">Gross 67% &middot; P/E 48.2x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Health Care leader followed by 57 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to health care sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="tmo thermo fisher scientific inc. health care xlv buy">
+        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="tmo thermo fisher scientific inc. health care xlv buy liquid health care leader followed by 43 wall street analysts.">
           <th scope="row" data-value="TMO">
             <strong>TMO</strong>
             <span class="sub">Thermo Fisher Scientific Inc.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></div>
           </th>
-          <td data-value="0.103158"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></td>
-          <td class="num" data-value="671.3400">$671.34</td>
-          <td class="num" data-value="0.108231"><strong>$744.00</strong><span class="sub pos">+10.8%</span></td>
-          <td class="num" data-value="37"><strong>Buy</strong><span class="sub">37B &middot; 6H &middot; 0S</span></td>
-          <td class="num" data-value="0.179827">18%<span class="sub">GM 41%</span></td>
-          <td class="num" data-value="35.3523">35.4x</td>
-          <td class="num" data-value="435.2700">$435.27</td>
+          <td class="num" data-value="671.3400"><strong>$671.34</strong><span class="sub">52W Low $435.27</span></td>
+          <td class="num" data-value="0.108231"><strong>$744.00</strong><span class="sub pos">+10.8% vs price</span></td>
+          <td class="num" data-value="37"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">37 Buy &middot; 6 Hold &middot; 0 Sell</span></td>
+          <td class="num" data-value="0.179827"><strong>Op 18%</strong><span class="sub">Gross 41% &middot; P/E 35.4x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Health Care leader followed by 43 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to health care sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="lly eli lilly and company health care xlv buy">
+        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="lly eli lilly and company health care xlv buy liquid health care leader followed by 46 wall street analysts.">
           <th scope="row" data-value="LLY">
             <strong>LLY</strong>
             <span class="sub">Eli Lilly and Company</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></div>
           </th>
-          <td data-value="0.103158"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></td>
-          <td class="num" data-value="1374.8600">$1,374.86</td>
-          <td class="num" data-value="0.091020"><strong>$1,500.00</strong><span class="sub pos">+9.1%</span></td>
-          <td class="num" data-value="34"><strong>Buy</strong><span class="sub">34B &middot; 9H &middot; 3S</span></td>
-          <td class="num" data-value="0.460669">46%<span class="sub">GM 84%</span></td>
-          <td class="num" data-value="44.5083">44.5x</td>
-          <td class="num" data-value="850.5100">$850.51</td>
+          <td class="num" data-value="1374.8600"><strong>$1,374.86</strong><span class="sub">52W Low $850.51</span></td>
+          <td class="num" data-value="0.091020"><strong>$1,500.00</strong><span class="sub pos">+9.1% vs price</span></td>
+          <td class="num" data-value="34"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">34 Buy &middot; 9 Hold &middot; 3 Sell</span></td>
+          <td class="num" data-value="0.460669"><strong>Op 46%</strong><span class="sub">Gross 84% &middot; P/E 44.5x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Health Care leader followed by 46 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to health care sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="abt abbott laboratories health care xlv buy">
+        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="abt abbott laboratories health care xlv buy liquid health care leader followed by 44 wall street analysts.">
           <th scope="row" data-value="ABT">
             <strong>ABT</strong>
             <span class="sub">Abbott Laboratories</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></div>
           </th>
-          <td data-value="0.103158"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></td>
-          <td class="num" data-value="104.1000">$104.10</td>
-          <td class="num" data-value="0.152738"><strong>$120.00</strong><span class="sub pos">+15.3%</span></td>
-          <td class="num" data-value="34"><strong>Buy</strong><span class="sub">34B &middot; 10H &middot; 0S</span></td>
-          <td class="num" data-value="0.149972">15%<span class="sub">GM 57%</span></td>
-          <td class="num" data-value="38.5556">38.6x</td>
-          <td class="num" data-value="81.9700">$81.97</td>
+          <td class="num" data-value="104.1000"><strong>$104.10</strong><span class="sub">52W Low $81.97</span></td>
+          <td class="num" data-value="0.152738"><strong>$120.00</strong><span class="sub pos">+15.3% vs price</span></td>
+          <td class="num" data-value="34"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">34 Buy &middot; 10 Hold &middot; 0 Sell</span></td>
+          <td class="num" data-value="0.149972"><strong>Op 15%</strong><span class="sub">Gross 57% &middot; P/E 38.6x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Health Care leader followed by 44 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to health care sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="abbv abbvie inc. health care xlv buy">
+        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="abbv abbvie inc. health care xlv buy liquid health care leader followed by 44 wall street analysts.">
           <th scope="row" data-value="ABBV">
             <strong>ABBV</strong>
             <span class="sub">AbbVie Inc.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></div>
           </th>
-          <td data-value="0.103158"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></td>
-          <td class="num" data-value="290.7800">$290.78</td>
-          <td class="num" data-value="0.100488"><strong>$320.00</strong><span class="sub pos">+10.0%</span></td>
-          <td class="num" data-value="31"><strong>Buy</strong><span class="sub">31B &middot; 12H &middot; 1S</span></td>
-          <td class="num" data-value="0.321644">32%<span class="sub">GM 74%</span></td>
-          <td class="num" data-value="49.8765">49.9x</td>
-          <td class="num" data-value="190.7500">$190.75</td>
+          <td class="num" data-value="290.7800"><strong>$290.78</strong><span class="sub">52W Low $190.75</span></td>
+          <td class="num" data-value="0.100488"><strong>$320.00</strong><span class="sub pos">+10.0% vs price</span></td>
+          <td class="num" data-value="31"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">31 Buy &middot; 12 Hold &middot; 1 Sell</span></td>
+          <td class="num" data-value="0.321644"><strong>Op 32%</strong><span class="sub">Gross 74% &middot; P/E 49.9x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Health Care leader followed by 44 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to health care sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="jnj johnson &amp; johnson health care xlv buy">
+        <tr class="spotlight-row" data-sector="Health Care" data-trend="bull" data-search="jnj johnson &amp; johnson health care xlv buy johnson &amp; johnson operates as a globally diversified healthcare giant spanning pharmaceuticals and medical devices, offering steady cash flows across economic cycles.">
           <th scope="row" data-value="JNJ">
             <strong>JNJ</strong>
             <span class="sub">Johnson &amp; Johnson</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></div>
           </th>
-          <td data-value="0.103158"><span class="badge badge-green">Health Care · XLV +10.3% (Bull)</span></td>
-          <td class="num" data-value="258.4800">$258.48</td>
-          <td class="num" data-value="0.085190"><strong>$280.50</strong><span class="sub pos">+8.5%</span></td>
-          <td class="num" data-value="21"><strong>Buy</strong><span class="sub">21B &middot; 16H &middot; 3S</span></td>
-          <td class="num" data-value="0.251724">25%<span class="sub">GM 68%</span></td>
-          <td class="num" data-value="39.1886">39.2x</td>
-          <td class="num" data-value="200.9100">$200.91</td>
+          <td class="num" data-value="258.4800"><strong>$258.48</strong><span class="sub">52W Low $200.91</span></td>
+          <td class="num" data-value="0.085190"><strong>$280.50</strong><span class="sub pos">+8.5% vs price</span></td>
+          <td class="num" data-value="21"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">21 Buy &middot; 16 Hold &middot; 3 Sell</span></td>
+          <td class="num" data-value="0.251724"><strong>Op 25%</strong><span class="sub">Gross 68% &middot; P/E 39.2x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Johnson &amp; Johnson operates as a globally diversified healthcare giant spanning pharmaceuticals and medical devices, offering steady cash flows across economic cycles.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Exposed to ongoing pharmaceutical patent expirations and potential legal liabilities related to legacy product portfolios.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Consumer Staples" data-trend="bull" data-search="cost costco wholesale corporation consumer staples xlp buy">
+        <tr class="spotlight-row" data-sector="Consumer Staples" data-trend="bull" data-search="cost costco wholesale corporation consumer staples xlp buy liquid consumer staples leader followed by 59 wall street analysts.">
           <th scope="row" data-value="COST">
             <strong>COST</strong>
             <span class="sub">Costco Wholesale Corporation</span>
-            <details class="thesis-toggle"><summary>Thesis &amp; Risk</summary><div class="why-text">Costco operates membership-based warehouse clubs offering high-volume, low-margin goods globally. Institutional investors monitor its steady membership fee income and consistent same-store sales growth.<br><strong>Key Risk:</strong> Operating on thin retail margins, the company faces sensitivity to wage inflation and consumer spending slowdowns.</div></details>
+            <div style="margin-top:4px;"><span class="badge badge-green">Consumer Staples · XLP +4.7% (Bull)</span></div>
           </th>
-          <td data-value="0.047449"><span class="badge badge-green">Consumer Staples · XLP +4.7% (Bull)</span></td>
-          <td class="num" data-value="1048.8800">$1,048.88</td>
-          <td class="num" data-value="0.028716"><strong>$1,079.00</strong><span class="sub pos">+2.9%</span></td>
-          <td class="num" data-value="39"><strong>Buy</strong><span class="sub">39B &middot; 19H &middot; 1S</span></td>
-          <td class="num" data-value="0.038965">4%<span class="sub">GM 13%</span></td>
-          <td class="num" data-value="47.8285">47.8x</td>
-          <td class="num" data-value="844.0600">$844.06</td>
+          <td class="num" data-value="1048.8800"><strong>$1,048.88</strong><span class="sub">52W Low $844.06</span></td>
+          <td class="num" data-value="0.028716"><strong>$1,079.00</strong><span class="sub pos">+2.9% vs price</span></td>
+          <td class="num" data-value="39"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">39 Buy &middot; 19 Hold &middot; 1 Sell</span></td>
+          <td class="num" data-value="0.038965"><strong>Op 4%</strong><span class="sub">Gross 13% &middot; P/E 47.8x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Consumer Staples leader followed by 59 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to consumer staples sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Consumer Staples" data-trend="bull" data-search="pg the procter &amp; gamble company consumer staples xlp buy">
+        <tr class="spotlight-row" data-sector="Consumer Staples" data-trend="bull" data-search="pg the procter &amp; gamble company consumer staples xlp buy liquid consumer staples leader followed by 53 wall street analysts.">
           <th scope="row" data-value="PG">
             <strong>PG</strong>
             <span class="sub">The Procter &amp; Gamble Company</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-green">Consumer Staples · XLP +4.7% (Bull)</span></div>
           </th>
-          <td data-value="0.047449"><span class="badge badge-green">Consumer Staples · XLP +4.7% (Bull)</span></td>
-          <td class="num" data-value="173.0600">$173.06</td>
-          <td class="num" data-value="0.016988"><strong>$176.00</strong><span class="sub pos">+1.7%</span></td>
-          <td class="num" data-value="30"><strong>Buy</strong><span class="sub">30B &middot; 22H &middot; 1S</span></td>
-          <td class="num" data-value="0.225541">23%<span class="sub">GM 50%</span></td>
-          <td class="num" data-value="25.6006">25.6x</td>
-          <td class="num" data-value="137.6200">$137.62</td>
+          <td class="num" data-value="173.0600"><strong>$173.06</strong><span class="sub">52W Low $137.62</span></td>
+          <td class="num" data-value="0.016988"><strong>$176.00</strong><span class="sub pos">+1.7% vs price</span></td>
+          <td class="num" data-value="30"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">30 Buy &middot; 22 Hold &middot; 1 Sell</span></td>
+          <td class="num" data-value="0.225541"><strong>Op 23%</strong><span class="sub">Gross 50% &middot; P/E 25.6x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Consumer Staples leader followed by 53 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to consumer staples sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Consumer Staples" data-trend="bull" data-search="ko the coca-cola company consumer staples xlp buy">
+        <tr class="spotlight-row" data-sector="Consumer Staples" data-trend="bull" data-search="ko the coca-cola company consumer staples xlp buy liquid consumer staples leader followed by 48 wall street analysts.">
           <th scope="row" data-value="KO">
             <strong>KO</strong>
             <span class="sub">The Coca-Cola Company</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-green">Consumer Staples · XLP +4.7% (Bull)</span></div>
           </th>
-          <td data-value="0.047449"><span class="badge badge-green">Consumer Staples · XLP +4.7% (Bull)</span></td>
-          <td class="num" data-value="94.1800">$94.18</td>
-          <td class="num" data-value="0.051179"><strong>$99.00</strong><span class="sub pos">+5.1%</span></td>
-          <td class="num" data-value="29"><strong>Buy</strong><span class="sub">29B &middot; 16H &middot; 3S</span></td>
-          <td class="num" data-value="0.300407">30%<span class="sub">GM 62%</span></td>
-          <td class="num" data-value="27.7000">27.7x</td>
-          <td class="num" data-value="67.2700">$67.27</td>
+          <td class="num" data-value="94.1800"><strong>$94.18</strong><span class="sub">52W Low $67.27</span></td>
+          <td class="num" data-value="0.051179"><strong>$99.00</strong><span class="sub pos">+5.1% vs price</span></td>
+          <td class="num" data-value="29"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">29 Buy &middot; 16 Hold &middot; 3 Sell</span></td>
+          <td class="num" data-value="0.300407"><strong>Op 30%</strong><span class="sub">Gross 62% &middot; P/E 27.7x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Consumer Staples leader followed by 48 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to consumer staples sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Consumer Disc." data-trend="defensive" data-search="tsla tesla, inc. consumer disc. xly buy">
+        <tr class="spotlight-row" data-sector="Consumer Disc." data-trend="defensive" data-search="tsla tesla, inc. consumer disc. xly buy liquid consumer disc. leader followed by 83 wall street analysts.">
           <th scope="row" data-value="TSLA">
             <strong>TSLA</strong>
             <span class="sub">Tesla, Inc.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Consumer Disc. · XLY -0.2% (Defensive)</span></div>
           </th>
-          <td data-value="-0.001525"><span class="badge badge-red">Consumer Disc. · XLY -0.2% (Defensive)</span></td>
-          <td class="num" data-value="349.1700">$349.17</td>
-          <td class="num" data-value="0.231492"><strong>$430.00</strong><span class="sub pos">+23.1%</span></td>
-          <td class="num" data-value="37"><strong>Buy</strong><span class="sub">37B &middot; 32H &middot; 14S</span></td>
-          <td class="num" data-value="0.033465">3%<span class="sub">GM 19%</span></td>
-          <td class="num" data-value="352.6970">352.7x</td>
-          <td class="num" data-value="297.3800">$297.38</td>
+          <td class="num" data-value="349.1700"><strong>$349.17</strong><span class="sub">52W Low $297.38</span></td>
+          <td class="num" data-value="0.231492"><strong>$430.00</strong><span class="sub pos">+23.1% vs price</span></td>
+          <td class="num" data-value="37"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">37 Buy &middot; 32 Hold &middot; 14 Sell</span></td>
+          <td class="num" data-value="0.033465"><strong>Op 3%</strong><span class="sub">Gross 19% &middot; P/E 352.7x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Consumer Disc. leader followed by 83 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to consumer disc. sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Consumer Disc." data-trend="defensive" data-search="hd the home depot, inc. consumer disc. xly buy">
+        <tr class="spotlight-row" data-sector="Consumer Disc." data-trend="defensive" data-search="hd the home depot, inc. consumer disc. xly buy liquid consumer disc. leader followed by 63 wall street analysts.">
           <th scope="row" data-value="HD">
             <strong>HD</strong>
             <span class="sub">The Home Depot, Inc.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Consumer Disc. · XLY -0.2% (Defensive)</span></div>
           </th>
-          <td data-value="-0.001525"><span class="badge badge-red">Consumer Disc. · XLY -0.2% (Defensive)</span></td>
-          <td class="num" data-value="346.0200">$346.02</td>
-          <td class="num" data-value="0.127102"><strong>$390.00</strong><span class="sub pos">+12.7%</span></td>
-          <td class="num" data-value="36"><strong>Buy</strong><span class="sub">36B &middot; 22H &middot; 5S</span></td>
-          <td class="num" data-value="0.123512">12%<span class="sub">GM 33%</span></td>
-          <td class="num" data-value="23.9958">24.0x</td>
-          <td class="num" data-value="277.1500">$277.15</td>
+          <td class="num" data-value="346.0200"><strong>$346.02</strong><span class="sub">52W Low $277.15</span></td>
+          <td class="num" data-value="0.127102"><strong>$390.00</strong><span class="sub pos">+12.7% vs price</span></td>
+          <td class="num" data-value="36"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">36 Buy &middot; 22 Hold &middot; 5 Sell</span></td>
+          <td class="num" data-value="0.123512"><strong>Op 12%</strong><span class="sub">Gross 33% &middot; P/E 24.0x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Consumer Disc. leader followed by 63 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to consumer disc. sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Energy" data-trend="defensive" data-search="slb slb n.v. energy xle buy">
+        <tr class="spotlight-row" data-sector="Energy" data-trend="defensive" data-search="slb slb n.v. energy xle buy liquid energy leader followed by 66 wall street analysts.">
           <th scope="row" data-value="SLB">
             <strong>SLB</strong>
             <span class="sub">Slb N.V.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Energy · XLE -2.4% (Defensive)</span></div>
           </th>
-          <td data-value="-0.023767"><span class="badge badge-red">Energy · XLE -2.4% (Defensive)</span></td>
-          <td class="num" data-value="44.1100">$44.11</td>
-          <td class="num" data-value="0.428248"><strong>$63.00</strong><span class="sub pos">+42.8%</span></td>
-          <td class="num" data-value="56"><strong>Buy</strong><span class="sub">56B &middot; 7H &middot; 3S</span></td>
-          <td class="num" data-value="0.125817">13%<span class="sub">GM 16%</span></td>
-          <td class="num" data-value="21.2067">21.2x</td>
-          <td class="num" data-value="37.4900">$37.49</td>
+          <td class="num" data-value="44.1100"><strong>$44.11</strong><span class="sub">52W Low $37.49</span></td>
+          <td class="num" data-value="0.428248"><strong>$63.00</strong><span class="sub pos">+42.8% vs price</span></td>
+          <td class="num" data-value="56"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">56 Buy &middot; 7 Hold &middot; 3 Sell</span></td>
+          <td class="num" data-value="0.125817"><strong>Op 13%</strong><span class="sub">Gross 16% &middot; P/E 21.2x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Energy leader followed by 66 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to energy sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Energy" data-trend="defensive" data-search="cvx chevron corporation energy xle buy">
+        <tr class="spotlight-row" data-sector="Energy" data-trend="defensive" data-search="cvx chevron corporation energy xle buy liquid energy leader followed by 53 wall street analysts.">
           <th scope="row" data-value="CVX">
             <strong>CVX</strong>
             <span class="sub">Chevron Corporation</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Energy · XLE -2.4% (Defensive)</span></div>
           </th>
-          <td data-value="-0.023767"><span class="badge badge-red">Energy · XLE -2.4% (Defensive)</span></td>
-          <td class="num" data-value="198.4700">$198.47</td>
-          <td class="num" data-value="0.171462"><strong>$232.50</strong><span class="sub pos">+17.1%</span></td>
-          <td class="num" data-value="34"><strong>Buy</strong><span class="sub">34B &middot; 16H &middot; 3S</span></td>
-          <td class="num" data-value="0.177634">18%<span class="sub">GM 35%</span></td>
-          <td class="num" data-value="14.4763">14.5x</td>
-          <td class="num" data-value="146.4900">$146.49</td>
+          <td class="num" data-value="198.4700"><strong>$198.47</strong><span class="sub">52W Low $146.49</span></td>
+          <td class="num" data-value="0.171462"><strong>$232.50</strong><span class="sub pos">+17.1% vs price</span></td>
+          <td class="num" data-value="34"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">34 Buy &middot; 16 Hold &middot; 3 Sell</span></td>
+          <td class="num" data-value="0.177634"><strong>Op 18%</strong><span class="sub">Gross 35% &middot; P/E 14.5x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Energy leader followed by 53 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to energy sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Energy" data-trend="defensive" data-search="xom exxonmobil holdings corporation energy xle hold">
+        <tr class="spotlight-row" data-sector="Energy" data-trend="defensive" data-search="xom exxonmobil holdings corporation energy xle hold liquid energy leader followed by 55 wall street analysts.">
           <th scope="row" data-value="XOM">
             <strong>XOM</strong>
             <span class="sub">Exxonmobil Holdings Corporation</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Energy · XLE -2.4% (Defensive)</span></div>
           </th>
-          <td data-value="-0.023767"><span class="badge badge-red">Energy · XLE -2.4% (Defensive)</span></td>
-          <td class="num" data-value="152.5400">$152.54</td>
-          <td class="num" data-value="0.186574"><strong>$181.00</strong><span class="sub pos">+18.7%</span></td>
-          <td class="num" data-value="21"><strong>Hold</strong><span class="sub">21B &middot; 30H &middot; 4S</span></td>
-          <td class="num" data-value="0.124258">12%<span class="sub">GM 25%</span></td>
-          <td class="num" data-value="15.6773">15.7x</td>
-          <td class="num" data-value="114.6100">$114.61</td>
+          <td class="num" data-value="152.5400"><strong>$152.54</strong><span class="sub">52W Low $114.61</span></td>
+          <td class="num" data-value="0.186574"><strong>$181.00</strong><span class="sub pos">+18.7% vs price</span></td>
+          <td class="num" data-value="21"><strong>Hold</strong><span class="sub" style="white-space:nowrap;">21 Buy &middot; 30 Hold &middot; 4 Sell</span></td>
+          <td class="num" data-value="0.124258"><strong>Op 12%</strong><span class="sub">Gross 25% &middot; P/E 15.7x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Energy leader followed by 55 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to energy sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Materials" data-trend="defensive" data-search="lin linde plc materials xlb buy">
+        <tr class="spotlight-row" data-sector="Materials" data-trend="defensive" data-search="lin linde plc materials xlb buy liquid materials leader followed by 30 wall street analysts.">
           <th scope="row" data-value="LIN">
             <strong>LIN</strong>
             <span class="sub">Linde plc</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Materials · XLB -2.5% (Defensive)</span></div>
           </th>
-          <td data-value="-0.024675"><span class="badge badge-red">Materials · XLB -2.5% (Defensive)</span></td>
-          <td class="num" data-value="504.5600">$504.56</td>
-          <td class="num" data-value="0.115824"><strong>$563.00</strong><span class="sub pos">+11.6%</span></td>
-          <td class="num" data-value="27"><strong>Buy</strong><span class="sub">27B &middot; 3H &middot; 0S</span></td>
-          <td class="num" data-value="0.262018">26%<span class="sub">GM 37%</span></td>
-          <td class="num" data-value="33.3704">33.4x</td>
-          <td class="num" data-value="410.0000">$410.00</td>
+          <td class="num" data-value="504.5600"><strong>$504.56</strong><span class="sub">52W Low $410.00</span></td>
+          <td class="num" data-value="0.115824"><strong>$563.00</strong><span class="sub pos">+11.6% vs price</span></td>
+          <td class="num" data-value="27"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">27 Buy &middot; 3 Hold &middot; 0 Sell</span></td>
+          <td class="num" data-value="0.262018"><strong>Op 26%</strong><span class="sub">Gross 37% &middot; P/E 33.4x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Materials leader followed by 30 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to materials sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Materials" data-trend="defensive" data-search="shw the sherwin-williams company materials xlb buy">
+        <tr class="spotlight-row" data-sector="Materials" data-trend="defensive" data-search="shw the sherwin-williams company materials xlb buy liquid materials leader followed by 40 wall street analysts.">
           <th scope="row" data-value="SHW">
             <strong>SHW</strong>
             <span class="sub">The Sherwin-Williams Company</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Materials · XLB -2.5% (Defensive)</span></div>
           </th>
-          <td data-value="-0.024675"><span class="badge badge-red">Materials · XLB -2.5% (Defensive)</span></td>
-          <td class="num" data-value="351.9600">$351.96</td>
-          <td class="num" data-value="0.065462"><strong>$375.00</strong><span class="sub pos">+6.5%</span></td>
-          <td class="num" data-value="24"><strong>Buy</strong><span class="sub">24B &middot; 15H &middot; 1S</span></td>
-          <td class="num" data-value="0.161504">16%<span class="sub">GM 49%</span></td>
-          <td class="num" data-value="32.0546">32.1x</td>
-          <td class="num" data-value="289.8600">$289.86</td>
+          <td class="num" data-value="351.9600"><strong>$351.96</strong><span class="sub">52W Low $289.86</span></td>
+          <td class="num" data-value="0.065462"><strong>$375.00</strong><span class="sub pos">+6.5% vs price</span></td>
+          <td class="num" data-value="24"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">24 Buy &middot; 15 Hold &middot; 1 Sell</span></td>
+          <td class="num" data-value="0.161504"><strong>Op 16%</strong><span class="sub">Gross 49% &middot; P/E 32.1x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Materials leader followed by 40 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to materials sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Industrials" data-trend="defensive" data-search="cat caterpillar inc. industrials xli buy">
+        <tr class="spotlight-row" data-sector="Industrials" data-trend="defensive" data-search="cat caterpillar inc. industrials xli buy liquid industrials leader followed by 57 wall street analysts.">
           <th scope="row" data-value="CAT">
             <strong>CAT</strong>
             <span class="sub">Caterpillar Inc.</span>
-            <details class="thesis-toggle"><summary>Thesis &amp; Risk</summary><div class="why-text">Caterpillar is a leading manufacturer of construction and mining equipment, diesel and natural gas engines, and industrial gas turbines. Analysts follow its order backlog as a barometer for global industrial activity.<br><strong>Key Risk:</strong> Demand is heavily cyclical and vulnerable to slowdowns in global mining, construction, and infrastructure spending.</div></details>
+            <div style="margin-top:4px;"><span class="badge badge-red">Industrials · XLI -5.3% (Defensive)</span></div>
           </th>
-          <td data-value="-0.053260"><span class="badge badge-red">Industrials · XLI -5.3% (Defensive)</span></td>
-          <td class="num" data-value="530.0000">$530.00</td>
-          <td class="num" data-value="0.695283"><strong>$898.50</strong><span class="sub pos">+69.5%</span></td>
-          <td class="num" data-value="31"><strong>Buy</strong><span class="sub">31B &middot; 22H &middot; 4S</span></td>
-          <td class="num" data-value="0.183277">18%<span class="sub">GM 34%</span></td>
-          <td class="num" data-value="20.6950">20.7x</td>
-          <td class="num" data-value="508.1100">$508.11</td>
+          <td class="num" data-value="530.0000"><strong>$530.00</strong><span class="sub">52W Low $508.11</span></td>
+          <td class="num" data-value="0.695283"><strong>$898.50</strong><span class="sub pos">+69.5% vs price</span></td>
+          <td class="num" data-value="31"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">31 Buy &middot; 22 Hold &middot; 4 Sell</span></td>
+          <td class="num" data-value="0.183277"><strong>Op 18%</strong><span class="sub">Gross 34% &middot; P/E 20.7x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Industrials leader followed by 57 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to industrials sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Industrials" data-trend="defensive" data-search="unp union pacific corporation industrials xli buy">
+        <tr class="spotlight-row" data-sector="Industrials" data-trend="defensive" data-search="unp union pacific corporation industrials xli buy liquid industrials leader followed by 47 wall street analysts.">
           <th scope="row" data-value="UNP">
             <strong>UNP</strong>
             <span class="sub">Union Pacific Corporation</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Industrials · XLI -5.3% (Defensive)</span></div>
           </th>
-          <td data-value="-0.053260"><span class="badge badge-red">Industrials · XLI -5.3% (Defensive)</span></td>
-          <td class="num" data-value="286.6000">$286.60</td>
-          <td class="num" data-value="0.161898"><strong>$333.00</strong><span class="sub pos">+16.2%</span></td>
-          <td class="num" data-value="28"><strong>Buy</strong><span class="sub">28B &middot; 18H &middot; 1S</span></td>
-          <td class="num" data-value="0.399803">40%<span class="sub">GM 44%</span></td>
-          <td class="num" data-value="22.3035">22.3x</td>
-          <td class="num" data-value="219.9800">$219.98</td>
+          <td class="num" data-value="286.6000"><strong>$286.60</strong><span class="sub">52W Low $219.98</span></td>
+          <td class="num" data-value="0.161898"><strong>$333.00</strong><span class="sub pos">+16.2% vs price</span></td>
+          <td class="num" data-value="28"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">28 Buy &middot; 18 Hold &middot; 1 Sell</span></td>
+          <td class="num" data-value="0.399803"><strong>Op 40%</strong><span class="sub">Gross 44% &middot; P/E 22.3x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Industrials leader followed by 47 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to industrials sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Industrials" data-trend="defensive" data-search="hon honeywell international inc. industrials xli buy">
+        <tr class="spotlight-row" data-sector="Industrials" data-trend="defensive" data-search="hon honeywell international inc. industrials xli buy liquid industrials leader followed by 30 wall street analysts.">
           <th scope="row" data-value="HON">
             <strong>HON</strong>
             <span class="sub">Honeywell International Inc.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Industrials · XLI -5.3% (Defensive)</span></div>
           </th>
-          <td data-value="-0.053260"><span class="badge badge-red">Industrials · XLI -5.3% (Defensive)</span></td>
-          <td class="num" data-value="227.7600">$227.76</td>
-          <td class="num" data-value="0.123990"><strong>$256.00</strong><span class="sub pos">+12.4%</span></td>
-          <td class="num" data-value="19"><strong>Buy</strong><span class="sub">19B &middot; 11H &middot; 0S</span></td>
-          <td class="num" data-value="0.144791">14%<span class="sub">GM 38%</span></td>
-          <td class="num" data-value="10.2966">10.3x</td>
-          <td class="num" data-value="196.9800">$196.98</td>
+          <td class="num" data-value="227.7600"><strong>$227.76</strong><span class="sub">52W Low $196.98</span></td>
+          <td class="num" data-value="0.123990"><strong>$256.00</strong><span class="sub pos">+12.4% vs price</span></td>
+          <td class="num" data-value="19"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">19 Buy &middot; 11 Hold &middot; 0 Sell</span></td>
+          <td class="num" data-value="0.144791"><strong>Op 14%</strong><span class="sub">Gross 38% &middot; P/E 10.3x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Industrials leader followed by 30 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to industrials sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="crm salesforce, inc. technology xlk buy">
+        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="crm salesforce, inc. technology xlk buy liquid technology leader followed by 98 wall street analysts.">
           <th scope="row" data-value="CRM">
             <strong>CRM</strong>
             <span class="sub">Salesforce, Inc.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></div>
           </th>
-          <td data-value="-0.096013"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></td>
-          <td class="num" data-value="164.5500">$164.55</td>
-          <td class="num" data-value="0.598298"><strong>$263.00</strong><span class="sub pos">+59.8%</span></td>
-          <td class="num" data-value="75"><strong>Buy</strong><span class="sub">75B &middot; 21H &middot; 2S</span></td>
-          <td class="num" data-value="0.203138">20%<span class="sub">GM 77%</span></td>
-          <td class="num" data-value="14.5491">14.5x</td>
-          <td class="num" data-value="146.3200">$146.32</td>
+          <td class="num" data-value="164.5500"><strong>$164.55</strong><span class="sub">52W Low $146.32</span></td>
+          <td class="num" data-value="0.598298"><strong>$263.00</strong><span class="sub pos">+59.8% vs price</span></td>
+          <td class="num" data-value="75"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">75 Buy &middot; 21 Hold &middot; 2 Sell</span></td>
+          <td class="num" data-value="0.203138"><strong>Op 20%</strong><span class="sub">Gross 77% &middot; P/E 14.5x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Technology leader followed by 98 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to technology sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="aapl apple inc. technology xlk buy">
+        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="aapl apple inc. technology xlk buy liquid technology leader followed by 112 wall street analysts.">
           <th scope="row" data-value="AAPL">
             <strong>AAPL</strong>
             <span class="sub">Apple Inc.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></div>
           </th>
-          <td data-value="-0.096013"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></td>
-          <td class="num" data-value="338.6500">$338.65</td>
-          <td class="num" data-value="0.048280"><strong>$355.00</strong><span class="sub pos">+4.8%</span></td>
-          <td class="num" data-value="71"><strong>Buy</strong><span class="sub">71B &middot; 32H &middot; 9S</span></td>
-          <td class="num" data-value="0.330100">33%<span class="sub">GM 49%</span></td>
-          <td class="num" data-value="37.5860">37.6x</td>
-          <td class="num" data-value="243.4200">$243.42</td>
+          <td class="num" data-value="338.6500"><strong>$338.65</strong><span class="sub">52W Low $243.42</span></td>
+          <td class="num" data-value="0.048280"><strong>$355.00</strong><span class="sub pos">+4.8% vs price</span></td>
+          <td class="num" data-value="71"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">71 Buy &middot; 32 Hold &middot; 9 Sell</span></td>
+          <td class="num" data-value="0.330100"><strong>Op 33%</strong><span class="sub">Gross 49% &middot; P/E 37.6x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Technology leader followed by 112 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to technology sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="msft microsoft corporation technology xlk buy">
+        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="msft microsoft corporation technology xlk buy microsoft is a diversified software and cloud computing leader trusted by institutional investors for its scale, recurring revenue streams, and enterprise market penetration.">
           <th scope="row" data-value="MSFT">
             <strong>MSFT</strong>
             <span class="sub">Microsoft Corporation</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></div>
           </th>
-          <td data-value="-0.096013"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></td>
-          <td class="num" data-value="439.9100">$439.91</td>
-          <td class="num" data-value="0.432111"><strong>$630.00</strong><span class="sub pos">+43.2%</span></td>
-          <td class="num" data-value="68"><strong>Buy</strong><span class="sub">68B &middot; 15H &middot; 0S</span></td>
-          <td class="num" data-value="0.471044">47%<span class="sub">GM 68%</span></td>
-          <td class="num" data-value="22.9120">22.9x</td>
-          <td class="num" data-value="349.2000">$349.20</td>
+          <td class="num" data-value="439.9100"><strong>$439.91</strong><span class="sub">52W Low $349.20</span></td>
+          <td class="num" data-value="0.432111"><strong>$630.00</strong><span class="sub pos">+43.2% vs price</span></td>
+          <td class="num" data-value="68"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">68 Buy &middot; 15 Hold &middot; 0 Sell</span></td>
+          <td class="num" data-value="0.471044"><strong>Op 47%</strong><span class="sub">Gross 68% &middot; P/E 22.9x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Microsoft is a diversified software and cloud computing leader trusted by institutional investors for its scale, recurring revenue streams, and enterprise market penetration.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Carries a high valuation multiple and faces intense competition across cloud computing and artificial intelligence infrastructure.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="nvda nvidia corporation technology xlk buy">
+        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="nvda nvidia corporation technology xlk buy liquid technology leader followed by 82 wall street analysts.">
           <th scope="row" data-value="NVDA">
             <strong>NVDA</strong>
             <span class="sub">NVIDIA Corporation</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></div>
           </th>
-          <td data-value="-0.096013"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></td>
-          <td class="num" data-value="127.5300">$127.53</td>
-          <td class="num" data-value="0.803497"><strong>$230.00</strong><span class="sub pos">+80.3%</span></td>
-          <td class="num" data-value="55"><strong>Buy</strong><span class="sub">55B &middot; 24H &middot; 3S</span></td>
-          <td class="num" data-value="0.660819">66%<span class="sub">GM 75%</span></td>
-          <td class="num" data-value="13.6396">13.6x</td>
-          <td class="num" data-value="123.8800">$123.88</td>
+          <td class="num" data-value="127.5300"><strong>$127.53</strong><span class="sub">52W Low $123.88</span></td>
+          <td class="num" data-value="0.803497"><strong>$230.00</strong><span class="sub pos">+80.3% vs price</span></td>
+          <td class="num" data-value="55"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">55 Buy &middot; 24 Hold &middot; 3 Sell</span></td>
+          <td class="num" data-value="0.660819"><strong>Op 66%</strong><span class="sub">Gross 75% &middot; P/E 13.6x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Technology leader followed by 82 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to technology sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="avgo broadcom inc. technology xlk buy">
+        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="avgo broadcom inc. technology xlk buy liquid technology leader followed by 61 wall street analysts.">
           <th scope="row" data-value="AVGO">
             <strong>AVGO</strong>
             <span class="sub">Broadcom Inc.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></div>
           </th>
-          <td data-value="-0.096013"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></td>
-          <td class="num" data-value="350.8000">$350.80</td>
-          <td class="num" data-value="0.460946"><strong>$512.50</strong><span class="sub pos">+46.1%</span></td>
-          <td class="num" data-value="55"><strong>Buy</strong><span class="sub">55B &middot; 6H &middot; 0S</span></td>
-          <td class="num" data-value="0.513860">51%<span class="sub">GM 69%</span></td>
-          <td class="num" data-value="36.7330">36.7x</td>
-          <td class="num" data-value="278.0000">$278.00</td>
+          <td class="num" data-value="350.8000"><strong>$350.80</strong><span class="sub">52W Low $278.00</span></td>
+          <td class="num" data-value="0.460946"><strong>$512.50</strong><span class="sub pos">+46.1% vs price</span></td>
+          <td class="num" data-value="55"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">55 Buy &middot; 6 Hold &middot; 0 Sell</span></td>
+          <td class="num" data-value="0.513860"><strong>Op 51%</strong><span class="sub">Gross 69% &middot; P/E 36.7x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Technology leader followed by 61 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to technology sector cycles and broader market multiples.</div>
+          </td>
         </tr>
-        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="amd advanced micro devices, inc. technology xlk buy">
+        <tr class="spotlight-row" data-sector="Technology" data-trend="defensive" data-search="amd advanced micro devices, inc. technology xlk buy liquid technology leader followed by 72 wall street analysts.">
           <th scope="row" data-value="AMD">
             <strong>AMD</strong>
             <span class="sub">Advanced Micro Devices, Inc.</span>
-            
+            <div style="margin-top:4px;"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></div>
           </th>
-          <td data-value="-0.096013"><span class="badge badge-red">Technology · XLK -9.6% (Defensive)</span></td>
-          <td class="num" data-value="420.2800">$420.28</td>
-          <td class="num" data-value="0.546588"><strong>$650.00</strong><span class="sub pos">+54.7%</span></td>
-          <td class="num" data-value="53"><strong>Buy</strong><span class="sub">53B &middot; 19H &middot; 0S</span></td>
-          <td class="num" data-value="0.177172">18%<span class="sub">GM 54%</span></td>
-          <td class="num" data-value="90.1888">90.2x</td>
-          <td class="num" data-value="188.2200">$188.22</td>
+          <td class="num" data-value="420.2800"><strong>$420.28</strong><span class="sub">52W Low $188.22</span></td>
+          <td class="num" data-value="0.546588"><strong>$650.00</strong><span class="sub pos">+54.7% vs price</span></td>
+          <td class="num" data-value="53"><strong>Buy</strong><span class="sub" style="white-space:nowrap;">53 Buy &middot; 19 Hold &middot; 0 Sell</span></td>
+          <td class="num" data-value="0.177172"><strong>Op 18%</strong><span class="sub">Gross 54% &middot; P/E 90.2x</span></td>
+          <td style="min-width:260px;">
+            <div style="font-size:12px;line-height:1.45;">Liquid Technology leader followed by 72 Wall Street analysts.</div>
+            <div class="why-text"><strong>Key Risk:</strong> Sensitive to technology sector cycles and broader market multiples.</div>
+          </td>
         </tr>
           </tbody>
         </table>
@@ -632,7 +652,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr data-dir="gainer" data-cap="small" data-search="zsqr coeptis therapeutics holdings, inc. spiked 79.6% following a third-quarter shareholder letter highlighting a debt-free balance sheet and ai campus expansion plans.">
+            <tr data-dir="gainer" data-cap="small" data-search="zsqr coeptis therapeutics holdings, inc. spiked 79.6% following a shareholder letter highlighting a debt-free balance sheet and ai campus expansion plans.">
               <th scope="row" data-value="ZSQR">
                 <strong>ZSQR</strong>
                 <span class="sub">Coeptis Therapeutics Holdings, Inc.</span>
@@ -642,10 +662,10 @@
               <td class="num" data-value="0.1597">$160M</td>
               <td data-value="Speculative / Likely Temporary">
                 <span class="badge badge-red">Speculative / Likely Temporary</span>
-                <div class="why-text">Spiked 79.6% following a third-quarter shareholder letter highlighting a debt-free balance sheet and AI campus expansion plans. Micro-cap stock moves driven by non-binding expansion plans and shareholder letters often carry significant hype fade and dilution risks.</div>
+                <div class="why-text">Spiked 79.6% following a shareholder letter highlighting a debt-free balance sheet and AI campus expansion plans. Micro-cap stock moves driven by shareholder letters and future expansion targets often carry high volatility and speculative risk.</div>
                 <div class="src-link"><a href="https://www.prnewswire.com/news-releases/z-squared-ceo-issues-third-quarter-letter-to-shareholders-highlighting-debt-free-balance-sheet-energized-ai-campus-expansion-to-150-mw-target-and-active-commercial-tenant-discussions-302949656.html" target="_blank" rel="noopener noreferrer">prnewswire.com: Z Squared CEO Issues Third-Quarter Letter to Shareholders Highlighting Debt-Free B... &nearr;</a></div><div class="src-link"><a href="https://www.prnewswire.com/news-releases/z-squared-advances-debt-free-arkansas-ai-campus-as-build-out-bottlenecks-constrain-major-markets-302930563.html" target="_blank" rel="noopener noreferrer">prnewswire.com: Z Squared Advances Debt-Free Arkansas AI Campus as Build-Out Bottlenecks Constrain... &nearr;</a></div>
               </td>
-            </tr><tr data-dir="gainer" data-cap="small" data-search="plyx polaryx therapeutics, inc. common stock polaryx therapeutics announces first two patients dosed in soteria phase 2 basket trial of plx-200">
+            </tr><tr data-dir="gainer" data-cap="small" data-search="plyx polaryx therapeutics, inc. common stock rose 28.7% after announcing the dosing of its first two patients in a phase 2 clinical trial.">
               <th scope="row" data-value="PLYX">
                 <strong>PLYX</strong>
                 <span class="sub">Polaryx Therapeutics, Inc. Common Stock</span>
@@ -653,12 +673,12 @@
               <td class="num" data-value="2.0600">$2.06</td>
               <td class="num pos" data-value="0.287500">+28.7%</td>
               <td class="num" data-value="0.1027">$103M</td>
-              <td data-value="Mixed / Watch">
-                <span class="badge badge-grey">Mixed / Watch</span>
-                <div class="why-text">Polaryx Therapeutics Announces First Two Patients Dosed in SOTERIA Phase 2 Basket Trial of PLX-200 </div>
+              <td data-value="Likely Sustained">
+                <span class="badge badge-blue">Likely Sustained</span>
+                <div class="why-text">Rose 28.7% after announcing the dosing of its first two patients in a Phase 2 clinical trial. Clinical trial progression and patient dosing represent concrete operational milestones for biotechnology companies.</div>
                 <div class="src-link"><a href="https://www.globenewswire.com/news-release/2026/12/10/3419094/0/en/polaryx-therapeutics-announces-first-two-patients-dosed-in-soteria-phase-2-basket-trial-of-plx-200.html" target="_blank" rel="noopener noreferrer">globenewswire.com: Polaryx Therapeutics Announces First Two Patients Dosed in SOTERIA Phase 2 Basket ... &nearr;</a></div><div class="src-link"><a href="https://www.globenewswire.com/news-release/2026/11/09/3398407/0/en/polaryx-therapeutics-activates-first-clinical-trial-site-for-soteria-phase-2-basket-trial-of-plx-200.html" target="_blank" rel="noopener noreferrer">globenewswire.com: Polaryx Therapeutics Activates First Clinical Trial Site for SOTERIA Phase 2 Baske... &nearr;</a></div>
               </td>
-            </tr><tr data-dir="gainer" data-cap="small" data-search="aplm apollomics, inc. apollomics and launxp reach amicable settlement and restructure asian collaboration for vebreltinib (apl-101)">
+            </tr><tr data-dir="gainer" data-cap="small" data-search="aplm apollomics, inc. gained 25.5% following an amicable settlement and restructured asian collaboration agreement.">
               <th scope="row" data-value="APLM">
                 <strong>APLM</strong>
                 <span class="sub">Apollomics, Inc.</span>
@@ -666,9 +686,9 @@
               <td class="num" data-value="21.0000">$21.00</td>
               <td class="num pos" data-value="0.255230">+25.5%</td>
               <td class="num" data-value="0.0612">$61M</td>
-              <td data-value="Mixed / Watch">
-                <span class="badge badge-grey">Mixed / Watch</span>
-                <div class="why-text">Apollomics and LaunXP Reach Amicable Settlement and Restructure Asian Collaboration for Vebreltinib (APL-101) </div>
+              <td data-value="Likely Sustained">
+                <span class="badge badge-blue">Likely Sustained</span>
+                <div class="why-text">Gained 25.5% following an amicable settlement and restructured Asian collaboration agreement. Binding legal settlements and formalized partnership structures alter the fundamental operational outlook for the firm.</div>
                 <div class="src-link"><a href="https://www.globenewswire.com/news-release/2026/12/07/3416196/0/en/apollomics-and-launxp-reach-amicable-settlement-and-restructure-asian-collaboration-for-vebreltinib-apl-101.html" target="_blank" rel="noopener noreferrer">globenewswire.com: Apollomics and LaunXP Reach Amicable Settlement and Restructure Asian Collaboratio... &nearr;</a></div>
               </td>
             </tr><tr data-dir="gainer" data-cap="small" data-search="anna aleanna, inc. aleanna, inc. reports third quarter 2026 results">
@@ -710,7 +730,7 @@
                 <div class="why-text">Perspective Therapeutics Presents Promising [212Pb]Lapemelanotide Zapixetar (VMT01) Monotherapy Data from a Phase 1/2a Study in Heavily Pretreated Advanced Melanoma Patients at SITC 2026 </div>
                 <div class="src-link"><a href="https://www.globenewswire.com/news-release/2026/11/06/3397790/0/en/perspective-therapeutics-presents-promising-212pb-lapemelanotide-zapixetar-vmt01-monotherapy-data-from-a-phase-1-2a-study-in-heavily-pretreated-advanced-melanoma-patients-at-sitc-2.html" target="_blank" rel="noopener noreferrer">globenewswire.com: Perspective Therapeutics Presents Promising [212Pb]Lapemelanotide Zapixetar (VMT01... &nearr;</a></div><div class="src-link"><a href="https://www.businesswire.com/news/home/20261202872670/en/SITE-Centers-Announces-Sale-of-The-Blocks/" target="_blank" rel="noopener noreferrer">businesswire.com: SITE Centers Announces Sale of The Blocks &nearr;</a></div>
               </td>
-            </tr><tr data-dir="gainer" data-cap="large" data-search="avgo broadcom inc. gained 8.7% following strong ai sales reports and positive analyst commentary heading into 2027.">
+            </tr><tr data-dir="gainer" data-cap="large" data-search="avgo broadcom inc. advanced 8.7% alongside broader semiconductor momentum and reports of robust artificial intelligence sales growth.">
               <th scope="row" data-value="AVGO">
                 <strong>AVGO</strong>
                 <span class="sub">Broadcom Inc.</span>
@@ -720,7 +740,7 @@
               <td class="num" data-value="1674.5894">$1674.6B</td>
               <td data-value="Likely Sustained">
                 <span class="badge badge-blue">Likely Sustained</span>
-                <div class="why-text">Gained 8.7% following strong AI sales reports and positive analyst commentary heading into 2027. The move is supported by substantial reported revenue growth and fundamental demand in enterprise AI infrastructure.</div>
+                <div class="why-text">Advanced 8.7% alongside broader semiconductor momentum and reports of robust artificial intelligence sales growth. Strong underlying revenue growth in high-demand segments supports fundamental business expansion.</div>
                 <div class="src-link"><a href="https://www.fool.com/investing/2026/12/12/broadcom-s-ai-sales-just-surged-245-yet-the-stock-is-still-down-over-30-here-s-the-exact-price-i-d-pay-to-buy-it-for-2027/" target="_blank" rel="noopener noreferrer">fool.com: Broadcom&#x27;s AI Sales Just Surged 245%, Yet the Stock Is Still Down Over 30%. Here&#x27;s... &nearr;</a></div><div class="src-link"><a href="https://seekingalpha.com/article/4977382-broadcom-brace-for-bigger-2027" target="_blank" rel="noopener noreferrer">seekingalpha.com: Broadcom: Brace For A Bigger 2027 &nearr;</a></div>
               </td>
             </tr><tr data-dir="gainer" data-cap="small" data-search="hkd amtd digital inc. amtd digital&#x27;s subsidiary, the generation essentials group, announces results of the extraordinary general meeting held on december 7, 2026">
@@ -762,7 +782,7 @@
                 <div class="why-text">Copa Holdings&#x27; November 2026 Traffic Improves Year Over Year </div>
                 <div class="src-link"><a href="https://www.zacks.com/stock/news/3044908/copa-holdings-november-2026-traffic-improves-year-over-year?cid=CS-STOCKNEWSAPI-FT-analyst_blog|company_news_corporate_actions-3044908" target="_blank" rel="noopener noreferrer">zacks.com: Copa Holdings&#x27; November 2026 Traffic Improves Year Over Year &nearr;</a></div><div class="src-link"><a href="https://www.zacks.com/stock/news/3044899/latam-airlines-november-2026-traffic-improves-year-over-year?cid=CS-STOCKNEWSAPI-FT-analyst_blog|company_news_corporate_actions-3044899" target="_blank" rel="noopener noreferrer">zacks.com: LATAM Airlines November 2026 Traffic Improves Year Over Year &nearr;</a></div>
               </td>
-            </tr><tr data-dir="loser" data-cap="small" data-search="lvwr livewire group, inc. plunged 62.2% after the nyse commenced delisting proceedings and the company filed for voluntary chapter 11 bankruptcy.">
+            </tr><tr data-dir="loser" data-cap="small" data-search="lvwr livewire group, inc. plunged 62.2% after the exchange commenced delisting proceedings and the company filed for chapter 11 bankruptcy.">
               <th scope="row" data-value="LVWR">
                 <strong>LVWR</strong>
                 <span class="sub">LiveWire Group, Inc.</span>
@@ -772,7 +792,7 @@
               <td class="num" data-value="0.1031">$103M</td>
               <td data-value="Likely Sustained">
                 <span class="badge badge-blue">Likely Sustained</span>
-                <div class="why-text">Plunged 62.2% after the NYSE commenced delisting proceedings and the company filed for voluntary Chapter 11 bankruptcy. A voluntary Chapter 11 filing and exchange delisting represent fundamental structural impairments to equity value.</div>
+                <div class="why-text">Plunged 62.2% after the exchange commenced delisting proceedings and the company filed for Chapter 11 bankruptcy. Voluntary bankruptcy filings and delisting notices reflect severe, structural financial distress.</div>
                 <div class="src-link"><a href="https://www.businesswire.com/news/home/20261210866435/en/NYSE-to-Commence-Delisting-Proceedings-Against-LiveWire-Group-Inc.-LVWR/" target="_blank" rel="noopener noreferrer">businesswire.com: NYSE to Commence Delisting Proceedings Against LiveWire Group, Inc. (LVWR) &nearr;</a></div><div class="src-link"><a href="https://www.businesswire.com/news/home/20261210397675/en/LiveWire-Group-Commences-Voluntary-Chapter-11-Cases-to-Conduct-Court-Supervised-Sale-Process/" target="_blank" rel="noopener noreferrer">businesswire.com: LiveWire Group Commences Voluntary Chapter 11 Cases to Conduct Court-Supervised Sa... &nearr;</a></div>
               </td>
             </tr><tr data-dir="loser" data-cap="small" data-search="sgd safe and green development corporation snowline gold expands yukon land holdings">
@@ -840,7 +860,7 @@
                 <div class="why-text">Diamondback (FANG) Upgraded to Buy: What Does It Mean for the Stock? </div>
                 <div class="src-link"><a href="https://www.zacks.com/stock/news/3040468/diamondback-fang-upgraded-to-buy-what-does-it-mean-for-the-stock?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_12_zacks_rank_upgrade-3040468" target="_blank" rel="noopener noreferrer">zacks.com: Diamondback (FANG) Upgraded to Buy: What Does It Mean for the Stock? &nearr;</a></div><div class="src-link"><a href="https://www.zacks.com/commentary/3041416/4-top-ranked-u-s-e-p-stocks-to-buy-before-2027-kicks-off?cid=CS-STOCKNEWSAPI-FT-industry_outlook-3041416" target="_blank" rel="noopener noreferrer">zacks.com: 4 Top-Ranked U.S. E&amp;P Stocks to Buy Before 2027 Kicks Off &nearr;</a></div>
               </td>
-            </tr><tr data-dir="loser" data-cap="large" data-search="cvx chevron corporation declined 5.5% alongside a broader 5.47% slump in crude oil prices.">
+            </tr><tr data-dir="loser" data-cap="large" data-search="cvx chevron corporation the market is sleeping on a major catalyst for energy infrastructure stocks">
               <th scope="row" data-value="CVX">
                 <strong>CVX</strong>
                 <span class="sub">Chevron Corporation</span>
@@ -848,9 +868,9 @@
               <td class="num" data-value="198.4700">$198.47</td>
               <td class="num neg" data-value="-0.055265">-5.5%</td>
               <td class="num" data-value="387.2653">$387.3B</td>
-              <td data-value="Likely Sustained">
-                <span class="badge badge-blue">Likely Sustained</span>
-                <div class="why-text">Declined 5.5% alongside a broader 5.47% slump in crude oil prices. Integrated energy producers are directly tied to underlying commodity prices, making this a structural move matching the oil market.</div>
+              <td data-value="Mixed / Watch">
+                <span class="badge badge-grey">Mixed / Watch</span>
+                <div class="why-text">The Market Is Sleeping On A Major Catalyst For Energy Infrastructure Stocks </div>
                 <div class="src-link"><a href="https://seekingalpha.com/article/4977246-the-market-is-sleeping-on-a-major-catalyst-for-energy-infrastructure-stocks" target="_blank" rel="noopener noreferrer">seekingalpha.com: The Market Is Sleeping On A Major Catalyst For Energy Infrastructure Stocks &nearr;</a></div><div class="src-link"><a href="https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/" target="_blank" rel="noopener noreferrer">fool.com: Stock Market Today, Dec. 11: Broadcom Jumps Nearly 9% as Nasdaq Bounces, but Dow S... &nearr;</a></div>
               </td>
             </tr><tr data-dir="loser" data-cap="large" data-search="now servicenow, inc. adobe vs. servicenow: which software stock is a better buy for 2027?">
@@ -1392,7 +1412,7 @@
 
     <section class="card">
       <h2>What to Watch Next</h2>
-      <ul style="margin:0; padding-left:20px;"><li>Ongoing developments in semiconductor capital expenditures and tech valuation adjustments.</li><li>Crude oil price stability and its subsequent impact on broader inflation expectations and Federal Reserve policy expectations.</li></ul>
+      <ul style="margin:0; padding-left:20px;"><li>Developments regarding artificial intelligence capital expenditure trends and semiconductor supply chains.</li><li>Ongoing inflation indicators and their potential trajectory for future central bank policy decisions.</li></ul>
     </section>
 
     <div id="sort-status" role="status" class="sr-only"></div>
